@@ -1,0 +1,36 @@
+name: Add CNC photography
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/import-machining-photos.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download free-to-use machining photographs into this repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p assets
+          curl -fL --retry 3 --connect-timeout 15 --max-time 120 "https://images.unsplash.com/photo-1652888510609-ed2d2ad64d6b?auto=format&fit=crop&w=1100&q=76&fm=jpg" -o assets/cnc-milling.jpg
+          curl -fL --retry 3 --connect-timeout 15 --max-time 120 "https://images.unsplash.com/photo-1713371398485-7bde1bde9def?auto=format&fit=crop&w=1100&q=76&fm=jpg" -o assets/precision-machining.jpg
+          curl -fL --retry 3 --connect-timeout 15 --max-time 120 "https://images.unsplash.com/photo-1740209475472-aa7d280f7452?auto=format&fit=crop&w=1100&q=76&fm=jpg" -o assets/metal-cutting.jpg
+          file assets/*.jpg
+          test "$(wc -c < assets/cnc-milling.jpg)" -gt 10000
+          test "$(wc -c < assets/precision-machining.jpg)" -gt 10000
+          test "$(wc -c < assets/metal-cutting.jpg)" -gt 10000
+      - name: Commit downloaded images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/*.jpg
+          if ! git diff --cached --quiet; then
+            git commit -m "Add locally hosted CNC machine photographs"
+            git push
+          fi
