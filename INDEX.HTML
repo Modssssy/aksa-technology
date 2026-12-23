@@ -2,7 +2,277 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="vie<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aksa Technology | Precision CNC Milling & Heavy Machining</title>
+  <style>
+    :root {
+      --bg: #05070c;
+      --card-bg: rgba(13, 19, 33, 0.85);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --neon-amber: #f97316;
+      --neon-cyan: #00e5ff;
+      --text: #f1f5f9;
+      --text-dim: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    #toolpath-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    header, section, footer {
+      position: relative;
+      z-index: 10;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .floating-whatsapp {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #25d366;
+      color: #ffffff;
+      border-radius: 50px;
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.45);
+      z-index: 9999;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: all 0.25s ease;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .floating-whatsapp:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 8px 30px rgba(37, 211, 102, 0.7);
+    }
+
+    .floating-whatsapp svg {
+      width: 24px;
+      height: 24px;
+      fill: #ffffff;
+    }
+
+    header {
+      background: rgba(5, 7, 12, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--card-border);
+      position: sticky;
+      top: 0;
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #fff;
+    }
+
+    .brand span {
+      color: var(--neon-amber);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--neon-amber);
+    }
+
+    .nav-btn {
+      background: rgba(37, 211, 102, 0.15);
+      border: 1px solid #25d366;
+      color: #25d366 !important;
+      padding: 6px 14px;
+      border-radius: 4px;
+    }
+
+    .nav-btn:hover {
+      background: #25d366 !important;
+      color: #fff !important;
+    }
+
+    .hero {
+      padding: 5rem 1.5rem 3rem;
+      text-align: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(249, 115, 22, 0.15);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      color: var(--neon-amber);
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+      color: #ffffff;
+    }
+
+    .hero p {
+      max-width: 800px;
+      margin: auto auto 2rem;
+      font-size: 1.1rem;
+      color: var(--text-dim);
+    }
+
+    .hero-metrics {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .metric-item strong {
+      display: block;
+      font-size: 2rem;
+      color: var(--neon-cyan);
+      font-family: monospace;
+    }
+
+    .metric-item span {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-title h2 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title p {
+      color: var(--text-dim);
+    }
+
+    #machines {
+      scroll-margin-top: 80px;
+    }
+
+    .machinery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .machine-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 1.75rem 1.5rem;
+      border-top: 4px solid var(--neon-amber);
+    }
+
+    .machine-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--neon-amber);
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+
+    .machine-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .stroke-tag {
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      color: var(--neon-cyan);
+      font-family: monospace;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 0.5rem;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .machine-card p {
+      font-size: 0.9rem;
+      color: var(--text-dim);
+    }
+
+    .rfq-box {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns:
+wport" content="width=device-width, initial-scale=1.0" />
   <title>Aksa Technology | Precision CNC Milling & Heavy Machining</title>
   <style>
     :root {
