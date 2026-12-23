@@ -414,6 +414,32 @@ details[open] summary:after{content:"−"}
 @media(max-width:540px){.hero{padding-top:48px}.hero h1{font-size:clamp(41px,11vw,56px)}.materials{grid-template-columns:1fr}.section-heading h2{font-size:32px}.trust-item{padding:14px}}
 @media(prefers-reduced-motion:reduce){.machine-panel{transform:none}button,.btn{transition:none}}
 
+
+/* AKSA machine showcase: fully self-contained artwork */
+.machine-filters{display:flex;gap:10px;flex-wrap:wrap;margin:25px 0}
+.filter-btn{border:1px solid var(--border);background:var(--panel);color:var(--text);font-size:13px;padding:11px 19px}
+.filter-btn.is-active{border-color:var(--accent);color:var(--accent);background:rgba(255,138,36,.09)}
+.showcase-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:21px}
+.showcase-card{border:1px solid var(--border);background:var(--panel);border-radius:17px;overflow:hidden;box-shadow:0 10px 40px #0002;transition:transform .3s,border-color .3s,box-shadow .3s}
+.showcase-card:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 22px 40px #0005}
+.showcase-card[hidden]{display:none}
+.showcase-picture{background:#0a1624;overflow:hidden;aspect-ratio:465/310;position:relative}
+.machine-art{display:block;width:100%;height:100%;transition:transform .6s}
+.showcase-card:hover .machine-art{transform:scale(1.055)}
+.machine-art .tool-motion{animation:toolMove 3.8s ease-in-out infinite alternate;transform-origin:center}
+@keyframes toolMove{from{transform:translateY(-6px)}to{transform:translateY(7px)}}
+.showcase-content{padding:24px}
+.showcase-type{font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent)}
+.showcase-content h3{font-size:22px;margin:10px 0;line-height:1.3}
+.showcase-content p{font-size:14px;min-height:92px}
+.showcase-link{display:inline-flex;gap:10px;align-items:center;color:var(--cyan);text-decoration:none;font-size:13px;font-weight:800;margin-top:8px}
+.showcase-link:hover{text-decoration:underline}
+.showcase-foot{border-radius:14px;border:1px solid var(--border);padding:25px;margin-top:25px;display:flex;justify-content:space-between;align-items:center;gap:20px;background:linear-gradient(110deg,var(--panel),rgba(255,138,36,.07))}
+.showcase-foot span{font-weight:750;font-size:17px}
+@media(max-width:1020px){.showcase-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.showcase-grid{grid-template-columns:1fr}.showcase-foot{flex-direction:column;align-items:flex-start}.showcase-content p{min-height:auto}}
+@media(prefers-reduced-motion:reduce){.machine-art .tool-motion{animation:none}.showcase-card,.machine-art{transition:none}}
+
 </style>
 </head>
 
@@ -425,6 +451,7 @@ details[open] summary:after{content:"−"}
 
     <div class="links" id="navLinks">
       <a href="#home">Home</a>
+      <a href="#machine-showcase">Machines</a>
       <a href="#capabilities">Capabilities</a>
       <a href="#materials">Materials</a>
       <a href="#engineering">Engineering</a>
@@ -501,6 +528,12 @@ details[open] summary:after{content:"−"}
 <div class="trust-item"><i aria-hidden="true">⌖</i><div><strong>Drawing-led manufacturing</strong><small>Engineering specifications first</small></div></div>
 <div class="trust-item"><i aria-hidden="true">▣</i><div><strong>Heavy machining enquiries</strong><small>Discuss dimensions and feasibility</small></div></div>
 <div class="trust-item"><i aria-hidden="true">◈</i><div><strong>Quality-focused workflow</strong><small>Plan, machine and inspect</small></div></div></div>
+<section id="machine-showcase" class="showcase-section"><div class="section-heading"><div class="eyebrow">Machine Showcase / From Compact to Heavy Duty</div><h2>Every Component Deserves the Right Approach.</h2><p>Explore examples of smaller-scale and industrial machining requirements. These are conceptual equipment illustrations, not photographs of verified AKSA machines or a confirmed equipment inventory.</p></div><div class="machine-filters" role="group" aria-label="Filter machine showcase"><button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All equipment</button><button type="button" class="filter-btn" data-filter="small" aria-pressed="false">Small machines</button><button type="button" class="filter-btn" data-filter="large" aria-pressed="false">Heavy & industrial</button></div><div class="showcase-grid"><article class="showcase-card" data-scale="small"><div class="showcase-picture"><svg class="machine-art" viewBox="0 0 465 310" role="img" aria-label="Illustrated conceptual view of Compact CNC Milling. Not a photograph of AKSA equipment."><defs><linearGradient id="shell0" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8fa7b9"/><stop offset=".5" stop-color="#536f84"/><stop offset="1" stop-color="#334b60"/></linearGradient><radialGradient id="glow0"><stop stop-color="#18465c"/><stop offset="1" stop-color="#091522"/></radialGradient></defs><rect width="465" height="310" fill="url(#glow0)"/><path d="M0 277H465M0 286H465M0 297H465" stroke="#32536c" opacity=".4"/><g stroke="#18364a" stroke-width="1" opacity=".7"><path d="M0 0V310"/><path d="M45 0V310"/><path d="M90 0V310"/><path d="M135 0V310"/><path d="M180 0V310"/><path d="M225 0V310"/><path d="M270 0V310"/><path d="M315 0V310"/><path d="M360 0V310"/><path d="M405 0V310"/><path d="M450 0V310"/></g><rect x="70" y="52" width="320" height="218" rx="12" fill="url(#shell0)"/><rect x="96" y="82" width="264" height="148" rx="7" fill="#152538" stroke="#5c7891" stroke-width="5"/><rect x="124" y="105" width="214" height="110" fill="#0c1a2d"/><path d="M139 107V212M172 107V212M205 107V212M238 107V212M271 107V212M304 107V212" stroke="#274256" stroke-width="2"/><rect x="198" y="70" width="63" height="96" rx="6" fill="#6c8495"/><g class="tool-motion"><rect x="216" y="154" width="25" height="44" fill="#d2e1e9"/><path d="M222 198h13l-6 21z" fill="#ff9a43"/></g><rect x="145" y="204" width="165" height="20" rx="3" fill="#718fa5"/><rect x="101" y="247" width="260" height="22" fill="#607787"/><rect x="306" y="67" width="49" height="14" fill="#ff9a43"/><text x="24" y="32" font-size="11" font-family="monospace" fill="#6cd8f0" letter-spacing="2">AKSA / EQUIPMENT CONCEPT</text><text x="435" y="287" text-anchor="end" font-family="monospace" font-size="10" fill="#a0b3c5">ILLUSTRATIVE</text></svg></div><div class="showcase-content"><div class="showcase-type">SMALL MACHINES / Compact workpieces</div><h3>Compact CNC Milling</h3><p>Explore small-format CNC milling for brackets, plates, prototypes and detailed machined parts. Final suitability depends on material, tolerance and available equipment.</p><a href="#contact" data-service="Custom Components" class="showcase-link">Discuss this requirement <span aria-hidden="true">↗</span></a></div></article>
+<article class="showcase-card" data-scale="small"><div class="showcase-picture"><svg class="machine-art" viewBox="0 0 465 310" role="img" aria-label="Illustrated conceptual view of Drilling & Tapping. Not a photograph of AKSA equipment."><defs><linearGradient id="shell1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8fa7b9"/><stop offset=".5" stop-color="#536f84"/><stop offset="1" stop-color="#334b60"/></linearGradient><radialGradient id="glow1"><stop stop-color="#18465c"/><stop offset="1" stop-color="#091522"/></radialGradient></defs><rect width="465" height="310" fill="url(#glow1)"/><path d="M0 277H465M0 286H465M0 297H465" stroke="#32536c" opacity=".4"/><g stroke="#18364a" stroke-width="1" opacity=".7"><path d="M0 0V310"/><path d="M45 0V310"/><path d="M90 0V310"/><path d="M135 0V310"/><path d="M180 0V310"/><path d="M225 0V310"/><path d="M270 0V310"/><path d="M315 0V310"/><path d="M360 0V310"/><path d="M405 0V310"/><path d="M450 0V310"/></g><rect x="112" y="44" width="237" height="28" rx="7" fill="#70889a"/><rect x="285" y="67" width="40" height="170" fill="#5d7185"/><rect x="109" y="235" width="270" height="31" rx="5" fill="url(#shell1)"/><rect x="145" y="87" width="122" height="55" rx="8" fill="#6e889f"/><rect x="185" y="131" width="37" height="58" rx="5" fill="#adbfca"/><g class="tool-motion"><path d="M196 187h14l-7 53z" fill="#ffab50"/></g><rect x="125" y="222" width="183" height="14" rx="3" fill="#8798a7"/><rect x="144" y="205" width="147" height="17" rx="3" fill="#2e4f67"/><circle cx="225" cy="112" r="10" fill="#ff9a43"/><path d="M350 80l34-12 15 8-32 18z" fill="#213b50"/><text x="24" y="32" font-size="11" font-family="monospace" fill="#6cd8f0" letter-spacing="2">AKSA / EQUIPMENT CONCEPT</text><text x="435" y="287" text-anchor="end" font-family="monospace" font-size="10" fill="#a0b3c5">ILLUSTRATIVE</text></svg></div><div class="showcase-content"><div class="showcase-type">SMALL MACHINES / Hole-making operations</div><h3>Drilling & Tapping</h3><p>Discuss drilled holes, threads, hole patterns and repeatability requirements. Provide hole specifications, material and drawings for assessment.</p><a href="#contact" data-service="Custom Components" class="showcase-link">Discuss this requirement <span aria-hidden="true">↗</span></a></div></article>
+<article class="showcase-card" data-scale="small"><div class="showcase-picture"><svg class="machine-art" viewBox="0 0 465 310" role="img" aria-label="Illustrated conceptual view of Precision Bench Components. Not a photograph of AKSA equipment."><defs><linearGradient id="shell2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8fa7b9"/><stop offset=".5" stop-color="#536f84"/><stop offset="1" stop-color="#334b60"/></linearGradient><radialGradient id="glow2"><stop stop-color="#18465c"/><stop offset="1" stop-color="#091522"/></radialGradient></defs><rect width="465" height="310" fill="url(#glow2)"/><path d="M0 277H465M0 286H465M0 297H465" stroke="#32536c" opacity=".4"/><g stroke="#18364a" stroke-width="1" opacity=".7"><path d="M0 0V310"/><path d="M45 0V310"/><path d="M90 0V310"/><path d="M135 0V310"/><path d="M180 0V310"/><path d="M225 0V310"/><path d="M270 0V310"/><path d="M315 0V310"/><path d="M360 0V310"/><path d="M405 0V310"/><path d="M450 0V310"/></g><rect x="75" y="214" width="305" height="32" rx="5" fill="#5e7182"/><rect x="103" y="247" width="20" height="29" fill="#526575"/><rect x="332" y="247" width="20" height="29" fill="#526575"/><rect x="114" y="94" width="240" height="122" rx="6" fill="#3b5368"/><rect x="140" y="116" width="192" height="68" rx="5" fill="#0a192a"/><g class="tool-motion"><rect x="171" y="126" width="110" height="49" rx="5" fill="#9cafbd"/><circle cx="194" cy="148" r="10" fill="#223b50"/><circle cx="253" cy="148" r="10" fill="#223b50"/><path d="M208 126v49M238 126v49" stroke="#dce9f0" stroke-width="4"/></g><rect x="145" y="186" width="182" height="21" rx="3" fill="#7690a3"/><path d="M108 85l20-18h208l18 18z" fill="#849bad"/><text x="24" y="32" font-size="11" font-family="monospace" fill="#6cd8f0" letter-spacing="2">AKSA / EQUIPMENT CONCEPT</text><text x="435" y="287" text-anchor="end" font-family="monospace" font-size="10" fill="#a0b3c5">ILLUSTRATIVE</text></svg></div><div class="showcase-content"><div class="showcase-type">SMALL MACHINES / Small component work</div><h3>Precision Bench Components</h3><p>For enquiry-stage review of compact mechanical components, fittings and small-batch parts requiring careful dimensional control.</p><a href="#contact" data-service="Custom Components" class="showcase-link">Discuss this requirement <span aria-hidden="true">↗</span></a></div></article>
+<article class="showcase-card" data-scale="large"><div class="showcase-picture"><svg class="machine-art" viewBox="0 0 465 310" role="img" aria-label="Illustrated conceptual view of Vertical Machining. Not a photograph of AKSA equipment."><defs><linearGradient id="shell3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8fa7b9"/><stop offset=".5" stop-color="#536f84"/><stop offset="1" stop-color="#334b60"/></linearGradient><radialGradient id="glow3"><stop stop-color="#18465c"/><stop offset="1" stop-color="#091522"/></radialGradient></defs><rect width="465" height="310" fill="url(#glow3)"/><path d="M0 277H465M0 286H465M0 297H465" stroke="#32536c" opacity=".4"/><g stroke="#18364a" stroke-width="1" opacity=".7"><path d="M0 0V310"/><path d="M45 0V310"/><path d="M90 0V310"/><path d="M135 0V310"/><path d="M180 0V310"/><path d="M225 0V310"/><path d="M270 0V310"/><path d="M315 0V310"/><path d="M360 0V310"/><path d="M405 0V310"/><path d="M450 0V310"/></g><rect x="65" y="47" width="340" height="235" rx="13" fill="url(#shell3)"/><rect x="101" y="78" width="265" height="169" rx="8" fill="#102237" stroke="#7891a4" stroke-width="5"/><rect x="197" y="58" width="84" height="118" rx="4" fill="#68869a"/><g class="tool-motion"><rect x="220" y="165" width="29" height="41" fill="#c4d4db"/><path d="M226 204h16l-8 22z" fill="#ff9a43"/></g><rect x="127" y="221" width="211" height="23" fill="#6b8296"/><rect x="146" y="207" width="170" height="16" fill="#a6b8c3"/><rect x="306" y="91" width="49" height="71" rx="5" fill="#314a5c"/><circle cx="330" cy="110" r="11" fill="#ff9a43"/><rect x="311" y="134" width="37" height="6" fill="#87abc1"/><rect x="311" y="145" width="30" height="5" fill="#87abc1"/><text x="24" y="32" font-size="11" font-family="monospace" fill="#6cd8f0" letter-spacing="2">AKSA / EQUIPMENT CONCEPT</text><text x="435" y="287" text-anchor="end" font-family="monospace" font-size="10" fill="#a0b3c5">ILLUSTRATIVE</text></svg></div><div class="showcase-content"><div class="showcase-type">CNC MILLING / General milling enquiries</div><h3>Vertical Machining</h3><p>Suitable projects may involve pockets, slots, faces, profiles and multi-operation machined components. Confirm machine travel and tolerances with AKSA.</p><a href="#contact" data-service="CNC Milling" class="showcase-link">Discuss this requirement <span aria-hidden="true">↗</span></a></div></article>
+<article class="showcase-card" data-scale="large"><div class="showcase-picture"><svg class="machine-art" viewBox="0 0 465 310" role="img" aria-label="Illustrated conceptual view of Heavy-Duty Milling. Not a photograph of AKSA equipment."><defs><linearGradient id="shell4" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8fa7b9"/><stop offset=".5" stop-color="#536f84"/><stop offset="1" stop-color="#334b60"/></linearGradient><radialGradient id="glow4"><stop stop-color="#18465c"/><stop offset="1" stop-color="#091522"/></radialGradient></defs><rect width="465" height="310" fill="url(#glow4)"/><path d="M0 277H465M0 286H465M0 297H465" stroke="#32536c" opacity=".4"/><g stroke="#18364a" stroke-width="1" opacity=".7"><path d="M0 0V310"/><path d="M45 0V310"/><path d="M90 0V310"/><path d="M135 0V310"/><path d="M180 0V310"/><path d="M225 0V310"/><path d="M270 0V310"/><path d="M315 0V310"/><path d="M360 0V310"/><path d="M405 0V310"/><path d="M450 0V310"/></g><rect x="46" y="220" width="372" height="36" rx="4" fill="#637d90"/><rect x="78" y="80" width="42" height="146" fill="#6a8295"/><rect x="344" y="80" width="42" height="146" fill="#6a8295"/><rect x="77" y="65" width="308" height="40" rx="5" fill="url(#shell4)"/><rect x="196" y="88" width="71" height="104" rx="6" fill="#8aa3b4"/><g class="tool-motion"><rect x="216" y="181" width="31" height="33" fill="#c2d3df"/><path d="M224 211h15l-8 24z" fill="#ff9a43"/></g><rect x="132" y="202" width="198" height="19" rx="4" fill="#a7b8c1"/><rect x="153" y="161" width="151" height="40" rx="6" fill="#274357"/><path d="M166 161v40M194 161v40M222 161v40M250 161v40M278 161v40" stroke="#54748d" stroke-width="4"/><text x="24" y="32" font-size="11" font-family="monospace" fill="#6cd8f0" letter-spacing="2">AKSA / EQUIPMENT CONCEPT</text><text x="435" y="287" text-anchor="end" font-family="monospace" font-size="10" fill="#a0b3c5">ILLUSTRATIVE</text></svg></div><div class="showcase-content"><div class="showcase-type">HEAVY MACHINING / Large and robust workpieces</div><h3>Heavy-Duty Milling</h3><p>Enquire about large steel or cast-iron parts, mounting surfaces and heavy machining needs. Capacity and fixturing must be verified.</p><a href="#contact" data-service="Heavy Machining" class="showcase-link">Discuss this requirement <span aria-hidden="true">↗</span></a></div></article>
+<article class="showcase-card" data-scale="large"><div class="showcase-picture"><svg class="machine-art" viewBox="0 0 465 310" role="img" aria-label="Illustrated conceptual view of Custom Industrial Parts. Not a photograph of AKSA equipment."><defs><linearGradient id="shell5" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8fa7b9"/><stop offset=".5" stop-color="#536f84"/><stop offset="1" stop-color="#334b60"/></linearGradient><radialGradient id="glow5"><stop stop-color="#18465c"/><stop offset="1" stop-color="#091522"/></radialGradient></defs><rect width="465" height="310" fill="url(#glow5)"/><path d="M0 277H465M0 286H465M0 297H465" stroke="#32536c" opacity=".4"/><g stroke="#18364a" stroke-width="1" opacity=".7"><path d="M0 0V310"/><path d="M45 0V310"/><path d="M90 0V310"/><path d="M135 0V310"/><path d="M180 0V310"/><path d="M225 0V310"/><path d="M270 0V310"/><path d="M315 0V310"/><path d="M360 0V310"/><path d="M405 0V310"/><path d="M450 0V310"/></g><rect x="74" y="221" width="313" height="31" rx="6" fill="#627c91"/><rect x="103" y="88" width="48" height="133" rx="7" fill="#8198a8"/><rect x="151" y="109" width="205" height="89" rx="9" fill="#395267"/><rect x="158" y="124" width="174" height="55" rx="5" fill="#162b40"/><circle cx="238" cy="151" r="42" fill="#7e99a9"/><circle cx="238" cy="151" r="23" fill="#203c50"/><circle cx="238" cy="151" r="10" fill="#bbceda"/><g class="tool-motion"><rect x="288" y="179" width="37" height="32" rx="5" fill="#d5e4ea"/><path d="M297 208h18l-9 23z" fill="#ff9a43"/></g><rect x="171" y="199" width="155" height="22" fill="#91a8b7"/><text x="24" y="32" font-size="11" font-family="monospace" fill="#6cd8f0" letter-spacing="2">AKSA / EQUIPMENT CONCEPT</text><text x="435" y="287" text-anchor="end" font-family="monospace" font-size="10" fill="#a0b3c5">ILLUSTRATIVE</text></svg></div><div class="showcase-content"><div class="showcase-type">ENGINEERING / Drawing-led manufacture</div><h3>Custom Industrial Parts</h3><p>Share part drawings, material grades, quantities and inspection requirements to discuss an appropriate machining approach.</p><a href="#contact" data-service="CNC Milling" class="showcase-link">Discuss this requirement <span aria-hidden="true">↗</span></a></div></article></div><div class="showcase-foot"><span>Have a small precision part or larger industrial component?</span><a href="#contact" class="btn">Share your machining requirement →</a></div></section>
 <section id="capabilities">
 
   <div class="section-heading">
@@ -847,28 +880,9 @@ details[open] summary:after{content:"−"}
 
 const $ = id => document.getElementById(id);
 
-// THEME
-
-try {
-  if (localStorage.getItem("aksa-theme") === "light") {
-    document.body.classList.add("light");
-  }
-} catch (error) {
-  console.warn("Theme storage unavailable.");
-}
-
+// THEME — session only; nothing saved to browser storage
 $("themeBtn").addEventListener("click", () => {
   document.body.classList.toggle("light");
-
-  try {
-    localStorage.setItem(
-      "aksa-theme",
-      document.body.classList.contains("light")
-        ? "light" : "dark"
-    );
-  } catch (error) {
-    console.warn("Theme could not be saved.");
-  }
 });
 
 // MOBILE NAVIGATION
@@ -1204,6 +1218,21 @@ const anchors=[...document.querySelectorAll(".links a[href^='#']")];
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)anchors.forEach(a=>a.classList.toggle("current",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-15% 0px -65% 0px"});
 anchors.forEach(a=>{const el=document.getElementById(a.getAttribute("href").slice(1));if(el)observer.observe(el)});
 }
+})();
+</script>
+<script>
+(function(){
+const filters=[...document.querySelectorAll(".filter-btn")];
+const cards=[...document.querySelectorAll(".showcase-card")];
+filters.forEach(b=>b.addEventListener("click",()=>{
+const type=b.dataset.filter;
+filters.forEach(x=>{const active=x===b;x.classList.toggle("is-active",active);x.setAttribute("aria-pressed",String(active))});
+cards.forEach(c=>{c.hidden=type!=="all"&&c.dataset.scale!==type});
+}));
+document.querySelectorAll(".showcase-link[data-service]").forEach(link=>link.addEventListener("click",()=>{
+const select=document.getElementById("service");
+if(select)select.value=link.dataset.service;
+}));
 })();
 </script>
 </body>
