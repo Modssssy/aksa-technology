@@ -458,6 +458,18 @@ details[open] summary:after{content:"−"}
 #formStatus.form-error{color:#fca5a5;border-color:#ef4444;background:rgba(239,68,68,.09)}
 #formStatus.form-success{color:#86efac;border-color:#22c55e;background:rgba(34,197,94,.09)}
 #formStatus.form-pending{color:var(--cyan)}
+
+/* Professional CAD attachment UI */
+.cad-drop{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;min-height:190px;border:2px dashed #497087;background:linear-gradient(145deg,rgba(34,211,238,.07),rgba(255,138,36,.06));border-radius:15px;padding:20px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.cad-drop:hover,.cad-drop.is-dragging{border-color:var(--accent);background:rgba(255,138,36,.09);transform:translateY(-1px)}
+.cad-drop-icon{font-size:43px;color:var(--cyan);line-height:1.1}
+.cad-drop strong{font-size:17px}
+.cad-drop span:not(.cad-drop-icon){font-size:13px;color:var(--muted)}
+.cad-drop .cad-file-details{border-radius:40px;border:1px solid var(--border);padding:5px 12px;margin-top:7px;word-break:break-word;max-width:100%}
+.cad-input{margin-top:12px}
+.cad-drop.has-file{border-color:var(--cyan)}
+.cad-drop.has-file .cad-file-details{color:var(--cyan)!important}
+@media(prefers-reduced-motion:reduce){.cad-drop{transition:none;transform:none!important}}
 </style>
 </head>
 
@@ -773,11 +785,12 @@ details[open] summary:after{content:"−"}
    <form id="rfqForm">
     <label for="requirements">What part or machining work do you need?</label>
     <textarea id="requirements" name="requirements" required minlength="5" maxlength="5000" placeholder="Example: Small aluminium bracket, 10 pieces, holes and milling as per attached drawing."></textarea>
-    <label for="drawing">Attach drawing (required)</label>
-    <input id="drawing" name="drawing" type="file" required accept=".pdf,.jpg,.jpeg,.png,.dxf,.dwg,.step,.stp,image/jpeg,image/png,application/pdf">
-    <p class="small">PDF, JPG, PNG, DXF, DWG, STEP or STP · Maximum 2 MB per drawing. Please send one file per enquiry.</p>
+    <label for="drawing">Engineering drawing / CAD file *</label>
+    <div class="cad-drop" id="cadDrop"><span class="cad-drop-icon" aria-hidden="true">⬡</span><strong>Upload your CAD drawing</strong><span>Choose file or drag it here</span><span class="cad-file-details" id="cadFileDetails" aria-live="polite">PDF • DXF • DWG • STEP • STP • JPG • PNG</span></div>
+    <input id="drawing" name="drawing" class="cad-input" type="file" required accept=".pdf,.jpg,.jpeg,.png,.dxf,.dwg,.step,.stp,image/jpeg,image/png,application/pdf">
+    <p class="small">One drawing per enquiry · Maximum 2 MB · STEP and STP 3D CAD accepted. Files are sent as email attachments; no public gallery or database.</p>
     <div class="hidden-trap" aria-hidden="true"><label for="website">Leave this blank</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-    <button type="submit" id="sendEnquiryBtn" style="margin-top:20px">Send Part &amp; Drawing →</button>
+    <button type="submit" id="sendEnquiryBtn" style="margin-top:20px">Submit Engineering Enquiry →</button>
     <p id="formStatus" role="status" aria-live="polite"></p>
    </form>
   </div>
@@ -961,7 +974,7 @@ $("rfqForm").addEventListener("submit", async event => {
    status.className = "form-error";
  } finally {
    button.disabled = false;
-   button.textContent = "Send Part & Drawing →";
+   button.textContent = "Submit Engineering Enquiry →";
  }
 });
 
@@ -1205,6 +1218,34 @@ document.querySelectorAll(".showcase-link[data-service]").forEach(link=>link.add
 const select=document.getElementById("service");
 if(select)select.value=link.dataset.service;
 }));
+})();
+</script>
+<script>
+(function(){
+  const drop = document.getElementById("cadDrop");
+  const input = document.getElementById("drawing");
+  const details = document.getElementById("cadFileDetails");
+  if(!drop || !input || !details)return;
+  function refresh(){
+    const file=input.files && input.files[0];
+    if(!file){details.textContent="PDF • DXF • DWG • STEP • STP • JPG • PNG";drop.classList.remove("has-file");return}
+    const size=(file.size/1024/1024).toFixed(2)+" MB";
+    details.textContent=file.name+" · "+size+(file.size>2097152?" · Exceeds 2 MB":"");
+    drop.classList.toggle("has-file",file.size<=2097152);
+  }
+  input.addEventListener("change",refresh);
+  drop.addEventListener("click",()=>input.click());
+  drop.setAttribute("role","button");drop.setAttribute("tabindex","0");drop.setAttribute("aria-label","Choose CAD drawing to attach");
+  drop.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();input.click()}});
+  ["dragenter","dragover"].forEach(type=>drop.addEventListener(type,e=>{e.preventDefault();drop.classList.add("is-dragging")}));
+  ["dragleave","drop"].forEach(type=>drop.addEventListener(type,e=>{e.preventDefault();drop.classList.remove("is-dragging")}));
+  drop.addEventListener("drop",e=>{
+    const files=e.dataTransfer && e.dataTransfer.files;
+    if(!files||!files.length)return;
+    try{input.files=files;refresh()}catch(error){details.textContent="Please use the file picker below."}
+  });
+  const form=document.getElementById("rfqForm");
+  form.addEventListener("reset",()=>setTimeout(refresh,0));
 })();
 </script>
 </body>
