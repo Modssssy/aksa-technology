@@ -17,15 +17,29 @@ main{max-width:1340px;margin:auto;padding:40px 4% 110px}h2{font-size:clamp(28px,
 <p id="uploadNotice" class="notice" role="status">Media files are not published yet. Once AKSA_MEDIA_UPLOAD.zip is uploaded to the GitHub incoming folder and processed, all 94 files will appear here automatically.</p>
 <div id="gallery" class="media-grid"></div>
 <p class="fine">All media supplied by AKSA. Labels indicate visually apparent subjects, not confirmed machine brands, models or specifications. Individual job feasibility, load handling and part lengths need engineering review. Videos use optimized web versions.</p></main><footer>© AKSA Technology · <a href="index.html">Back to main website</a></footer>
+<script src="site-config.js"></script>
 <script>
 (function(){
+const edit = window.AKSA_SITE || {};
+const gallerySettings = edit.gallery || {};
+const minPhoto = Number(gallerySettings.photoStartId) || 3297;
+const maxPhoto = Number(gallerySettings.photoEndId) || 3380;
+const minVideo = Number(gallerySettings.videoStartId) || 5015;
+const maxVideo = Number(gallerySettings.videoEndId) || 5024;
+
 const componentIds=new Set([3297,3298,3299,3301,3319,3320,3321,3322,3323,3324,3330,3331,3332,3333,3334,3342,3343,3344,3345,3346,3347,3348,3349,3350,3351,3352,3353,3363,3370,3372,3373,3374,3376,3377,3378,3379,3380]);
 const inspectionIds=new Set([3354,3362]);
 const workshopIds=new Set([3304,3305,3306,3307,3308,3310,3312,3313,3314,3315,3316,3340,3355,3356,3357,3364,3365]);
 const labels={components:"Machined component",inspection:"Inspection & measurement",workshop:"Machine & workshop",machining:"Machining operation",video:"Machining video"};
 const gallery=document.getElementById("gallery");const notice=document.getElementById("uploadNotice");
+const countPhotos=Math.max(0,maxPhoto-minPhoto+1),countVideos=Math.max(0,maxVideo-minVideo+1);
+const metrics=document.querySelectorAll(".metrics b");if(metrics[0])metrics[0].textContent=countPhotos;if(metrics[1])metrics[1].textContent=countVideos;
+if(metrics[2]&&edit.maxComponentLengthMetres)metrics[2].textContent=edit.maxComponentLengthMetres+"m";
+if(metrics[3]&&edit.loadHandlingTonnes)metrics[3].textContent=edit.loadHandlingTonnes+"t";
+if(metrics[4]&&edit.atc)metrics[4].textContent=edit.atc.toolsPerMachine;
+const firstFilter=document.querySelector('[data-filter="all"]');if(firstFilter)firstFilter.textContent="All "+(countPhotos+countVideos);
 let available=0;
-for(let n=3297;n<=3380;n++){
+for(let n=minPhoto;n<=maxPhoto;n++){
 const category=inspectionIds.has(n)?"inspection":componentIds.has(n)?"components":workshopIds.has(n)?"workshop":"machining";
 const name="499900681388576"+n,src="assets/aksa-photos/"+name+".webp",thumb="assets/aksa-photos/thumbs/"+name+".webp";
 const card=document.createElement("article");card.className="media-card";card.dataset.category=category;card.hidden=true;
@@ -35,7 +49,7 @@ a.appendChild(img);
 const cap=document.createElement("div");cap.className="caption";const b=document.createElement("b");b.textContent=labels[category];const small=document.createElement("small");small.textContent="AKSA / "+String(n);cap.append(b,small);card.append(a,cap);gallery.append(card);
 img.onload=()=>{card.dataset.loaded="1";available++;update()};img.onerror=()=>{card.dataset.loaded="0";update()};
 }
-for(let n=5015;n<=5024;n++){
+for(let n=minVideo;n<=maxVideo;n++){
 const name="video499900681342576"+n;
 const card=document.createElement("article");card.className="media-card video";card.dataset.category="video";card.hidden=true;
 const video=document.createElement("video");video.controls=true;video.preload="none";video.playsInline=true;video.poster="assets/aksa-videos/posters/"+name+".webp";video.setAttribute("aria-label","AKSA machining video "+n);
