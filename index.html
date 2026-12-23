@@ -359,6 +359,61 @@ footer {
     transition: none !important;
   }
 }
+
+/* AKSA design system v2.1 */
+:root{--bg:#070d16;--panel:#111c2b;--border:#2a3a50;--accent:#ffa04c;--cyan:#53d6ec}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:radial-gradient(ellipse 75% 40% at 90% 4%,#14405b38,transparent),var(--bg);letter-spacing:-.012em}
+body.light{--bg:#f3f6fa;--panel:white;--border:#d8e1eb;--accent:#ba5300;--cyan:#087a98}
+header{background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 2px 14px #0002}
+nav{max-width:1320px;padding:15px 4%}
+.logo{font-size:21px;letter-spacing:1px}
+.links a{color:var(--muted);font-weight:700;transition:color .2s}
+.links a:hover,.links a.current{color:var(--accent)}
+.links a[href="#contact"]{background:var(--accent);color:#14100c;padding:10px 16px;border-radius:9px}
+section{max-width:1320px;padding:88px 4%;scroll-margin-top:88px}
+.hero{min-height:685px;grid-template-columns:1.07fr .93fr;gap:6%}
+.hero h1{font-size:clamp(43px,6vw,83px);letter-spacing:-.067em;line-height:1.035;max-width:730px}
+.hero h1 span{background:linear-gradient(115deg,#ffc07c,#f57c1b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:clamp(16px,1.5vw,19px);line-height:1.85;max-width:590px}
+.hero .eyebrow{display:inline-block;background:#ff8a2414;border:1px solid #ff8a243c;padding:8px 14px;border-radius:60px;letter-spacing:1.4px}
+.actions{gap:13px;margin-top:33px}
+button,.btn{border-radius:10px;transition:transform .2s,box-shadow .2s}
+button:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 12px 25px #0003}
+.machine-panel{border:1px solid #344659;border-radius:20px;box-shadow:0 20px 65px #0007;transform:perspective(1200px) rotateY(-2deg);transition:transform .3s}
+.machine-panel:hover{transform:none}
+.card{border-radius:16px;overflow:hidden}
+.card:hover{box-shadow:0 18px 40px #0003}
+.grid .card{display:flex;align-items:flex-start;flex-direction:column;min-height:250px;border-top:2px solid #ff8a245e}
+.grid .card p{flex:1}
+.grid .card .btn{padding:10px 15px;font-size:13px}
+.card .number{font-size:14px;letter-spacing:1px;border:1px solid #ff8a2440;border-radius:8px;background:#ff8a2413;padding:5px 11px}
+.section-heading{max-width:790px}
+.section-heading h2{font-size:clamp(31px,3.9vw,50px);letter-spacing:-.045em;margin:11px 0 17px}
+.section-heading p{font-size:16px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px #ff8a242a}
+.result{border-left:3px solid var(--accent)}
+#rfqForm button[type="submit"]{width:100%}
+#formStatus:not(:empty){background:#22d3ee16;border:1px solid #22d3ee38;padding:12px;border-radius:8px}
+details[open]{border-color:var(--accent)}
+summary{list-style:none;display:flex;justify-content:space-between;gap:15px}
+summary:after{content:"+";color:var(--accent);font-size:23px;line-height:1}
+details[open] summary:after{content:"−"}
+.trust-strip{max-width:1320px;margin:-24px auto 10px;padding:0 4%;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.trust-item{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:19px;display:flex;gap:14px;align-items:center}
+.trust-item i{font-size:28px;color:var(--accent);font-style:normal}
+.trust-item strong{display:block;font-size:14px}.trust-item small{color:var(--muted);font-size:12px}
+.materials{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.material-card{border:1px solid var(--border);background:var(--panel);border-radius:15px;padding:24px}
+.material-card strong{display:block;font-size:21px;margin:12px 0}
+.material-card p{font-size:13px;min-height:65px}
+.material-chip{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--cyan);border:1px solid var(--border);border-radius:30px;padding:5px 10px}
+.material-card button{padding:10px 15px;font-size:12px}
+.eng-note{padding:18px 23px;margin-top:20px;background:var(--panel);border:1px solid var(--border);border-radius:12px;font-size:13px;color:var(--muted)}
+.progress-line{position:fixed;top:0;left:0;width:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--cyan));z-index:999}
+@media(max-width:850px){.hero{min-height:auto;gap:38px}.machine-panel{transform:none}.trust-strip{margin:0 auto;grid-template-columns:1fr}.materials{grid-template-columns:repeat(2,1fr)}.links{z-index:110}}
+@media(max-width:540px){.hero{padding-top:48px}.hero h1{font-size:clamp(41px,11vw,56px)}.materials{grid-template-columns:1fr}.section-heading h2{font-size:32px}.trust-item{padding:14px}}
+@media(prefers-reduced-motion:reduce){.machine-panel{transform:none}button,.btn{transition:none}}
+
 </style>
 </head>
 
@@ -371,6 +426,7 @@ footer {
     <div class="links" id="navLinks">
       <a href="#home">Home</a>
       <a href="#capabilities">Capabilities</a>
+      <a href="#materials">Materials</a>
       <a href="#engineering">Engineering</a>
       <a href="#quality">Quality</a>
       <a href="#contact">Contact</a>
@@ -441,6 +497,10 @@ footer {
 
 </section>
 
+<div class="trust-strip" aria-label="Engineering service focus">
+<div class="trust-item"><i aria-hidden="true">⌖</i><div><strong>Drawing-led manufacturing</strong><small>Engineering specifications first</small></div></div>
+<div class="trust-item"><i aria-hidden="true">▣</i><div><strong>Heavy machining enquiries</strong><small>Discuss dimensions and feasibility</small></div></div>
+<div class="trust-item"><i aria-hidden="true">◈</i><div><strong>Quality-focused workflow</strong><small>Plan, machine and inspect</small></div></div></div>
 <section id="capabilities">
 
   <div class="section-heading">
@@ -501,10 +561,11 @@ footer {
   </div>
 </section>
 
+<section id="materials"><div class="section-heading"><div class="eyebrow">03 / Materials</div><h2>Materials for Every Requirement.</h2><p>Explore common engineering materials and add your preference to the project enquiry. Material availability is confirmed during quotation.</p></div><div class="materials"><article class="material-card"><span class="material-chip">Industrial components</span><strong>Mild Steel</strong><p>Common choice for structural components. Confirm grade and finish.</p><button type="button" class="secondary" data-material="Mild Steel">Add to enquiry →</button></article><article class="material-card"><span class="material-chip">Corrosion resistance</span><strong>Stainless Steel</strong><p>Specify the grade and surface finish required.</p><button type="button" class="secondary" data-material="Stainless Steel">Add to enquiry →</button></article><article class="material-card"><span class="material-chip">Lightweight designs</span><strong>Aluminium</strong><p>Alloy and temper influence machining and performance.</p><button type="button" class="secondary" data-material="Aluminium">Add to enquiry →</button></article><article class="material-card"><span class="material-chip">Machine structures</span><strong>Cast Iron</strong><p>Grade and casting condition affect machining.</p><button type="button" class="secondary" data-material="Cast Iron">Add to enquiry →</button></article><article class="material-card"><span class="material-chip">Copper alloy</span><strong>Brass</strong><p>Used for fittings and mechanical parts; specify alloy.</p><button type="button" class="secondary" data-material="Brass">Add to enquiry →</button></article><article class="material-card"><span class="material-chip">Electrical applications</span><strong>Copper</strong><p>Specify required conductivity and material grade.</p><button type="button" class="secondary" data-material="Copper">Add to enquiry →</button></article></div><div class="eng-note">Material examples are educational. They do not confirm inventory, capabilities or a specific machining tolerance. Send your component drawing for feasibility review.</div></section>
 <section id="engineering">
 
   <div class="section-heading">
-    <div class="eyebrow">02 / Engineering Tools</div>
+    <div class="eyebrow">04 / Engineering Tools</div>
     <h2>Smart Manufacturing Calculator</h2>
     <p>
       Estimate material weight and basic machining parameters.
@@ -651,7 +712,7 @@ footer {
 <section id="contact">
 
   <div class="section-heading">
-    <div class="eyebrow">04 / Request for Quotation</div>
+    <div class="eyebrow">06 / Request for Quotation</div>
     <h2>Let's Build Your Next Project.</h2>
     <p>
       Prepare your manufacturing requirements using
@@ -1127,5 +1188,23 @@ $("topBtn").addEventListener("click", () => {
 });
 </script>
 
+<script>
+(function(){
+const bar=document.createElement("div");bar.className="progress-line";bar.setAttribute("aria-hidden","true");document.body.prepend(bar);
+let queued=false;function update(){const h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?Math.min(100,scrollY/h*100):0)+"%";queued=false}
+addEventListener("scroll",()=>{if(!queued){queued=true;requestAnimationFrame(update)}},{passive:true});update();
+document.querySelectorAll("[data-material]").forEach(button=>button.addEventListener("click",()=>{
+const input=document.getElementById("requirements");const text="Preferred material: "+button.dataset.material;
+if(!input.value.includes(text))input.value=(input.value.trim()?input.value.trim()+"\n":"")+text+"\n";
+document.getElementById("contact").scrollIntoView({behavior:"smooth"});
+input.focus({preventScroll:true});
+}));
+if("IntersectionObserver" in window){
+const anchors=[...document.querySelectorAll(".links a[href^='#']")];
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)anchors.forEach(a=>a.classList.toggle("current",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-15% 0px -65% 0px"});
+anchors.forEach(a=>{const el=document.getElementById(a.getAttribute("href").slice(1));if(el)observer.observe(el)});
+}
+})();
+</script>
 </body>
 </html>
