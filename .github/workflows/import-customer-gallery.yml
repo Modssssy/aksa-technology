@@ -49,8 +49,10 @@ jobs:
             mkdir -p assets/aksa-videos
             cp -a .photo-import/assets/aksa-videos/. assets/aksa-videos/
           fi
-          # Raw ZIP archives: convert original JPGs with the existing importer.
-          python scripts/import-gallery.py .photo-import
+          # For original-image archives (without preoptimized assets), convert the JPG files.
+          if [ ! -d .photo-import/assets/aksa-photos ]; then
+            python scripts/import-gallery.py .photo-import
+          fi
           echo "Photos: $(find assets/aksa-photos -maxdepth 1 -type f -name '*.webp' | wc -l)"
           echo "Videos: $(find assets/aksa-videos -maxdepth 1 -type f -name '*.mp4' 2>/dev/null | wc -l)"
       - name: Commit website media
