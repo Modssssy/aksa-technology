@@ -568,6 +568,23 @@ details[open] summary:after{content:"−"}
 .sim-tag-row{display:flex;flex-wrap:wrap;gap:9px;margin:25px 0}
 .sim-tag-row span{font:700 10px monospace;border:1px solid var(--border);padding:8px 11px;border-radius:7px;color:var(--cyan);letter-spacing:.4px}
 @media(max-width:850px){.simulation-layout{grid-template-columns:1fr;gap:27px}}
+
+/* ATC engineering capability */
+.atc-section .section-heading h2 span{color:var(--accent)}
+.atc-layout{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.atc-visual{background:#0a1d2c;border:1px solid #345a6d;border-radius:18px;overflow:hidden}
+.atc-visual svg{display:block;width:100%;height:auto}
+.atc-numbers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.atc-numbers>div{padding:19px;border:1px solid var(--border);border-radius:13px;background:var(--panel)}
+.atc-numbers strong{display:block;font-size:clamp(31px,4vw,49px);line-height:1;color:var(--accent);font-weight:850}
+.atc-numbers span{display:block;color:var(--muted);font-size:12px;line-height:1.5;margin-top:8px}
+.atc-information h3{font-size:clamp(24px,3vw,34px);line-height:1.2;letter-spacing:-.03em}
+.atc-information p{font-size:14px}
+.atc-list{display:grid;gap:12px;margin:18px 0}
+.atc-list>div{border-bottom:1px solid var(--border);padding-bottom:11px;font-size:14px}
+.atc-list b{font-family:monospace;color:var(--cyan);margin-right:17px}
+.atc-information .btn{margin-top:12px}
+@media(max-width:850px){.atc-layout{grid-template-columns:1fr}}
 </style>
 </head>
 
@@ -582,6 +599,7 @@ details[open] summary:after{content:"−"}
       <a href="#machine-specifications">Machine Sizes</a>
       <a href="#machine-showcase">Machines</a>
       <a href="#capabilities">Capabilities</a>
+      <a href="#atc">ATC</a>
       <a href="#materials">Materials</a>
       <a href="#engineering">Engineering</a>
       <a href="#quality">Quality</a>
@@ -697,6 +715,40 @@ details[open] summary:after{content:"−"}
 <article class="showcase-card" data-scale="large"><div class="showcase-picture photo-picture"><img class="machine-photo" src="assets/cnc-milling.jpg" alt="CNC milling spindle machining a metal component — illustrative industry photograph" loading="lazy" decoding="async"><div class="photo-label">ILLUSTRATIVE INDUSTRY PHOTO</div></div><div class="showcase-content"><div class="showcase-type">CNC MILLING / General milling enquiries</div><h3>Vertical Machining</h3><p>Suitable projects may involve pockets, slots, faces, profiles and multi-operation machined components. Confirm machine travel and tolerances with AKSA.</p><a href="#contact" data-service="CNC Milling" class="showcase-link">Discuss this requirement <span aria-hidden="true">↗</span></a></div></article>
 <article class="showcase-card" data-scale="large"><div class="showcase-picture photo-picture"><img class="machine-photo" src="assets/precision-machining.jpg" alt="Industrial machining cutting a metal part — illustrative industry photograph" loading="lazy" decoding="async"><div class="photo-label">ILLUSTRATIVE INDUSTRY PHOTO</div></div><div class="showcase-content"><div class="showcase-type">HEAVY MACHINING / Large and robust workpieces</div><h3>Heavy-Duty Milling</h3><p>Enquire about large steel or cast-iron parts, mounting surfaces and heavy machining needs. Capacity and fixturing must be verified.</p><a href="#contact" data-service="Heavy Machining" class="showcase-link">Discuss this requirement <span aria-hidden="true">↗</span></a></div></article>
 <article class="showcase-card" data-scale="large"><div class="showcase-picture photo-picture"><img class="machine-photo" src="assets/metal-cutting.jpg" alt="CNC machining close-up of aluminum workpiece — illustrative industry photograph" loading="lazy" decoding="async"><div class="photo-label">ILLUSTRATIVE INDUSTRY PHOTO</div></div><div class="showcase-content"><div class="showcase-type">ENGINEERING / Drawing-led manufacture</div><h3>Custom Industrial Parts</h3><p>Share part drawings, material grades, quantities and inspection requirements to discuss an appropriate machining approach.</p><a href="#contact" data-service="CNC Milling" class="showcase-link">Discuss this requirement <span aria-hidden="true">↗</span></a></div></article></div><div class="showcase-foot"><span>Have a small precision part or larger industrial component?</span><a href="#contact" class="btn">Share your machining requirement →</a></div></section>
+<section id="atc" class="atc-section">
+  <div class="section-heading">
+    <div class="eyebrow">Machine Automation / Automatic Tool Changer</div>
+    <h2>24-Tool ATC Across <span>3 Machines.</span></h2>
+    <p>Three CNC machines equipped with 24-position automatic tool changers (ATC), supporting automated selection and exchange of tools during multi-operation machining.</p>
+  </div>
+  <div class="atc-layout">
+    <div class="atc-visual">
+      <svg viewBox="0 0 560 420" role="img" aria-label="Illustrative circular tool magazine diagram with 24 positions, not an actual AKSA machine drawing">
+      <defs><pattern id="atcgrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#24465d" stroke-width="0.65"/></pattern></defs>
+      <rect width="560" height="420" rx="18" fill="#0a1d2c"/><rect width="560" height="420" fill="url(#atcgrid)"/>
+      <text x="22" y="32" font-family="monospace" font-size="12" fill="#7fdaec">ATC / TOOL MAGAZINE CONCEPT</text>
+      <circle cx="276" cy="213" r="143" fill="#112b3c" stroke="#4fadc4" stroke-width="3"/>
+      <circle cx="276" cy="213" r="104" fill="#0a1d2c" stroke="#3b768b" stroke-width="2"/>
+      <g fill="#ffab58" stroke="#fcd6a8" stroke-width="1.2">
+      <rect x="270.0" y="77.0" width="12" height="26" rx="4" transform="rotate(0 276.0 90.0)"/><rect x="301.8" y="81.2" width="12" height="26" rx="4" transform="rotate(15 307.8 94.2)"/><rect x="331.5" y="93.5" width="12" height="26" rx="4" transform="rotate(30 337.5 106.5)"/><rect x="357.0" y="113.0" width="12" height="26" rx="4" transform="rotate(45 363.0 126.0)"/><rect x="376.5" y="138.5" width="12" height="26" rx="4" transform="rotate(60 382.5 151.5)"/><rect x="388.8" y="168.2" width="12" height="26" rx="4" transform="rotate(75 394.8 181.2)"/><rect x="393.0" y="200.0" width="12" height="26" rx="4" transform="rotate(90 399.0 213.0)"/><rect x="388.8" y="231.8" width="12" height="26" rx="4" transform="rotate(105 394.8 244.8)"/><rect x="376.5" y="261.5" width="12" height="26" rx="4" transform="rotate(120 382.5 274.5)"/><rect x="357.0" y="287.0" width="12" height="26" rx="4" transform="rotate(135 363.0 300.0)"/><rect x="331.5" y="306.5" width="12" height="26" rx="4" transform="rotate(150 337.5 319.5)"/><rect x="301.8" y="318.8" width="12" height="26" rx="4" transform="rotate(165 307.8 331.8)"/><rect x="270.0" y="323.0" width="12" height="26" rx="4" transform="rotate(180 276.0 336.0)"/><rect x="238.2" y="318.8" width="12" height="26" rx="4" transform="rotate(195 244.2 331.8)"/><rect x="208.5" y="306.5" width="12" height="26" rx="4" transform="rotate(210 214.5 319.5)"/><rect x="183.0" y="287.0" width="12" height="26" rx="4" transform="rotate(225 189.0 300.0)"/><rect x="163.5" y="261.5" width="12" height="26" rx="4" transform="rotate(240 169.5 274.5)"/><rect x="151.2" y="231.8" width="12" height="26" rx="4" transform="rotate(255 157.2 244.8)"/><rect x="147.0" y="200.0" width="12" height="26" rx="4" transform="rotate(270 153.0 213.0)"/><rect x="151.2" y="168.2" width="12" height="26" rx="4" transform="rotate(285 157.2 181.2)"/><rect x="163.5" y="138.5" width="12" height="26" rx="4" transform="rotate(300 169.5 151.5)"/><rect x="183.0" y="113.0" width="12" height="26" rx="4" transform="rotate(315 189.0 126.0)"/><rect x="208.5" y="93.5" width="12" height="26" rx="4" transform="rotate(330 214.5 106.5)"/><rect x="238.2" y="81.2" width="12" height="26" rx="4" transform="rotate(345 244.2 94.2)"/>
+      </g>
+      <circle cx="276" cy="213" r="53" fill="#123549" stroke="#7ad9e5" stroke-width="2"/>
+      <text x="276" y="209" font-family="Arial,sans-serif" font-size="34" font-weight="bold" text-anchor="middle" fill="#ffb569">24</text>
+      <text x="276" y="231" font-family="monospace" font-size="12" text-anchor="middle" fill="#b5d4e0">TOOLS</text>
+      <text x="22" y="396" font-family="monospace" font-size="11" fill="#8baabc">SCHEMATIC • NOT TO SCALE</text>
+      </svg>
+    </div>
+    <div class="atc-information">
+      <div class="atc-numbers"><div><strong>24</strong><span>Tool positions per equipped machine</span></div><div><strong>03</strong><span>Machines with 24-tool ATC</span></div></div>
+      <h3>Automatic tool changes for multi-stage machining</h3>
+      <p>ATC equipment allows programmed tool swaps between operations such as milling, drilling and tapping, reducing the need for manual tool changes between steps.</p>
+      <div class="atc-list"><div><b>01</b> Automatic tool selection</div><div><b>02</b> Multiple machining operations</div><div><b>03</b> More streamlined machining cycles</div></div>
+      <p class="small">The diagram is illustrative. Exact tool compatibility, speeds and applicable machine models are confirmed during quotation.</p>
+      <a class="btn secondary" href="#contact">Enquire about ATC machining ↗</a>
+    </div>
+  </div>
+</section>
+
 <section id="capabilities">
 
   <div class="section-heading">
