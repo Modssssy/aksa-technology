@@ -560,6 +560,14 @@ details[open] summary:after{content:"−"}
 @media(max-width:540px){.hero-facts{gap:8px}.hero-facts strong{font-size:27px}.hero-facts span{font-size:11px}.hero-feature-photo{height:310px}.photo-cover{left:20px;bottom:20px}.photo-cover strong{font-size:25px}.hero-mini-technical{margin:-30px 10px 0 auto}.spec-highlight{grid-template-columns:1fr}.qc-top{font-size:9px}.qc-doc-head strong{font-size:21px}}
 @media(prefers-reduced-motion:reduce){.qc-document{transition:none}}
 
+
+.simulation-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:45px;align-items:center}
+.simulation-v3 .machine-panel{transform:none;max-width:100%}
+.simulation-explain h3{font-size:clamp(27px,3vw,38px);line-height:1.14;letter-spacing:-.05em;margin:14px 0}
+.simulation-explain p{line-height:1.85}
+.sim-tag-row{display:flex;flex-wrap:wrap;gap:9px;margin:25px 0}
+.sim-tag-row span{font:700 10px monospace;border:1px solid var(--border);padding:8px 11px;border-radius:7px;color:var(--cyan);letter-spacing:.4px}
+@media(max-width:850px){.simulation-layout{grid-template-columns:1fr;gap:27px}}
 </style>
 </head>
 
@@ -660,6 +668,29 @@ details[open] summary:after{content:"−"}
 <tr><td>Large 01</td><td>2500 mm</td><td>1800 mm</td><td>750 mm</td><td>Large industrial work</td></tr>
 <tr><td>Heavy 01</td><td>4000 mm</td><td>2000 mm</td><td>1000 mm</td><td>Heavy component machining</td></tr>
 </tbody></table></div></div><div class="brand-bar"><b>Machine brands represented</b><div class="brand-logos"><span>COSMOS</span><span>STM</span><span>GLOBAL</span><span>AWEA</span></div><p class="small">Brands are listed separately because individual models and corresponding travel sizes have not been specified. The 10-tonne figure must not be interpreted as the load rating of every machine.</p></div></section>
+<section id="cnc-simulation" class="simulation-v3">
+ <div class="section-heading"><div class="eyebrow">Interactive / Toolpath Visualisation</div><h2>See the Machining Motion.</h2><p>An illustrative animated toolpath showing axis movement. This is an educational visualisation, not an actual machine program or confirmed production process.</p></div>
+ <div class="simulation-layout">
+  <div class="machine-panel">
+    <div class="panel-top"><span>AKSA / CNC VISUALIZER</span><span style="color:#22d3ee">SIMULATION</span></div>
+    <canvas id="cncCanvas" aria-label="Illustrative CNC toolpath animation"></canvas>
+    <div class="machine-status">
+      <div><strong id="axisX">0.00</strong>X AXIS</div>
+      <div><strong id="axisY">0.00</strong>Y AXIS</div>
+      <div><strong>DEMO</strong>MODE</div>
+    </div>
+    <div style="padding:15px;text-align:center"><button class="secondary" id="simulationBtn">Pause Simulation</button></div>
+  </div>
+  <div class="simulation-explain">
+    <div class="eyebrow">From CAD to machined component</div>
+    <h3>Visualise. Plan. Produce.</h3>
+    <p>Our machining discussions start with part geometry and drawing requirements. Use the interactive display to understand tool motion conceptually, then send your own STEP, STP, DXF, DWG or PDF drawing for engineering review.</p>
+    <div class="sim-tag-row"><span>3-AXIS TOOLPATH DEMO</span><span>INDUSTRIAL CNC</span><span>ANGULAR HEAD CAPABILITY</span></div>
+    <a class="btn" href="#contact">Send Your Engineering Drawing ↗</a>
+  </div>
+ </div>
+</section>
+
 <section id="machine-showcase" class="showcase-section"><div class="section-heading"><div class="eyebrow">Machine Showcase / From Compact to Heavy Duty</div><h2>Every Component Deserves the Right Approach.</h2><p>Explore examples of smaller-scale and industrial machining requirements. These are conceptual equipment illustrations, not photographs of verified AKSA machines or a confirmed equipment inventory.</p></div><div class="machine-filters" role="group" aria-label="Filter machine showcase"><button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All equipment</button><button type="button" class="filter-btn" data-filter="small" aria-pressed="false">Small machines</button><button type="button" class="filter-btn" data-filter="large" aria-pressed="false">Heavy & industrial</button></div><div class="showcase-grid"><article class="showcase-card" data-scale="small"><div class="showcase-picture photo-picture"><img class="machine-photo" src="assets/cnc-milling.jpg" alt="CNC milling spindle machining a metal component — illustrative industry photograph" loading="lazy" decoding="async"><div class="photo-label">ILLUSTRATIVE INDUSTRY PHOTO</div></div><div class="showcase-content"><div class="showcase-type">SMALL MACHINES / Compact workpieces</div><h3>Compact CNC Milling</h3><p>Explore small-format CNC milling for brackets, plates, prototypes and detailed machined parts. Final suitability depends on material, tolerance and available equipment.</p><a href="#contact" data-service="Custom Components" class="showcase-link">Discuss this requirement <span aria-hidden="true">↗</span></a></div></article>
 <article class="showcase-card" data-scale="small"><div class="showcase-picture photo-picture"><img class="machine-photo" src="assets/precision-machining.jpg" alt="Industrial machining cutting a metal part — illustrative industry photograph" loading="lazy" decoding="async"><div class="photo-label">ILLUSTRATIVE INDUSTRY PHOTO</div></div><div class="showcase-content"><div class="showcase-type">SMALL MACHINES / Hole-making operations</div><h3>Drilling & Tapping</h3><p>Discuss drilled holes, threads, hole patterns and repeatability requirements. Provide hole specifications, material and drawings for assessment.</p><a href="#contact" data-service="Custom Components" class="showcase-link">Discuss this requirement <span aria-hidden="true">↗</span></a></div></article>
 <article class="showcase-card" data-scale="small"><div class="showcase-picture photo-picture"><img class="machine-photo" src="assets/metal-cutting.jpg" alt="CNC machining close-up of aluminum workpiece — illustrative industry photograph" loading="lazy" decoding="async"><div class="photo-label">ILLUSTRATIVE INDUSTRY PHOTO</div></div><div class="showcase-content"><div class="showcase-type">SMALL MACHINES / Small component work</div><h3>Precision Bench Components</h3><p>For enquiry-stage review of compact mechanical components, fittings and small-batch parts requiring careful dimensional control.</p><a href="#contact" data-service="Custom Components" class="showcase-link">Discuss this requirement <span aria-hidden="true">↗</span></a></div></article>
