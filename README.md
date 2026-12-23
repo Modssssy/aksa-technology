@@ -1,38 +1,41 @@
-# AKSA Technology website
+# AKSA Technology — CNC & Machining Enquiries
 
-Static HTML/CSS/JavaScript website with a Vercel serverless enquiry endpoint.
+The website includes CNC machine photography, capability cards, and a simple **part + drawing** form.
 
-## Private online enquiry — setup required
+## Where will enquiries arrive?
 
-The form now accepts **anonymous enquiries**: name, company, email and phone are optional. Visitors must provide their project description, service and quantity. The message is emailed privately to AKSA's inbox. It is **not stored in a website database** and does not create a public GitHub issue.
+In the **email inbox you choose** in Vercel, using the environment variable `ENQUIRY_TO_EMAIL`.
 
-Before enquiries can be delivered:
+Visitors fill in only:
+1. **What part / machining work do you need?**
+2. **Attach drawing** (one PDF, JPG, PNG, DXF, DWG, STEP or STP; up to 2 MiB).
 
-1. Create a Resend account at https://resend.com and obtain an API key with **Sending** access.
-2. Verify a domain you control in Resend, and choose a sender address on that domain, e.g. `enquiries@yourdomain.com`. In test mode, Resend may only allow messages to your own verified address.
-3. In Vercel, select **AKSA Technology → Settings → Environment Variables**. Add all three variables for **Production**:
-   - `RESEND_API_KEY` — the secret API key; do not put it in HTML, GitHub or a public chat.
-   - `ENQUIRY_TO_EMAIL` — your private receiving email address.
-   - `ENQUIRY_FROM_EMAIL` — a sender address on your verified domain.
-4. Redeploy the latest commit from Vercel after saving environment variables.
-5. Open the site, send a test enquiry with a real project description, and verify delivery in your inbox and spam folder.
+They then press **Send Part & Drawing**. The serverless function `api/enquiry.js` emails the written description and drawing as an attachment. Visitors are not asked for a name, email or phone number. There is no public database or inbox. Note that with an anonymous form you cannot reply to the visitor.
 
-Without these settings, the site **will not claim that the message was delivered**: it displays an explicit unavailable error and preserves the visitor's entered message.
+### One-time setup in Vercel (required before anything can arrive)
 
-## Technical notes
+1. Choose your **private receiving email address**. This is where you will see enquiries in your normal inbox.
+2. Register with an email-delivery service such as [Resend](https://resend.com), verify a domain you control, and obtain an API key. A verified sender address on that domain is required.
+3. Open Vercel → **AKSA Technology** → **Settings → Environment Variables** and add:
+   - `ENQUIRY_TO_EMAIL`: your receiving inbox address
+   - `ENQUIRY_FROM_EMAIL`: verified sending address from your domain
+   - `RESEND_API_KEY`: private email API key (never paste it into GitHub or a public chat)
+4. Apply the variables to **Production** and **Redeploy**.
+5. Send a test part description and a small drawing. Check the receiving inbox and spam folder.
 
-- Form frontend: `index.html` → `POST /api/enquiry`.
-- Serverless function: `api/enquiry.js`, using Resend's HTTPS email API (no npm dependencies).
-- Fields have validation, anti-bot honeypot and a basic same-origin check. Additional abuse protection / rate limiting is recommended via Vercel Firewall or CAPTCHA for high-traffic deployment.
-- Anonymous means **no identifying fields are required**, not that visitors are guaranteed untraceable. Vercel and Resend may process connection/log metadata.
-- Messages are transmitted to Vercel and Resend to deliver the email. No publicly accessible inbox is created.
-- To reply to a visitor, they must provide an email or phone number. Anonymous enquiries without contact details cannot receive replies.
-- No sensitive manufacturing plans or confidential material should be submitted unless you have agreed on secure handling.
+**Until these variables are configured, sending will fail with a clear error.** The website must not say the message was delivered unless the email provider accepts it.
+
+### Security and limits
+
+- The drawing file is transferred privately from visitor to Vercel, then to Resend as an email attachment.
+- There is no database storage. Vercel, Resend and the receiving email provider may retain technical logs, metadata or emailed content.
+- Maximum file size: 2 MiB, to stay under Vercel's request limits. Files larger than this should use a separate secure upload service.
+- Basic validation and a honeypot are included, but public forms should also use anti-spam/rate-limiting protection at the hosting level.
+- Confidential engineering drawings should only be submitted after you have an appropriate security and confidentiality agreement.
+- Uploaded files should still be treated as untrusted attachments and scanned before opening.
 
 ## Deployment
 
-Vercel project should have framework preset **Other**, with the repository root as the root directory. The `index.html` file is the homepage and the `api/` directory contains the Node.js serverless endpoint.
+The GitHub repository contains `index.html` (homepage), `api/enquiry.js` (Vercel function), and `vercel.json`. Vercel should use **Framework: Other** and the root of the repository.
 
-## Photo disclosure
-
-The photos in `assets/` are illustrative machining imagery, not verified images of actual AKSA equipment.
+Machine photos in `assets/` are illustrative and do not represent verified company equipment.
