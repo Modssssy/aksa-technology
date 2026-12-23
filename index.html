@@ -452,6 +452,12 @@ details[open] summary:after{content:"−"}
 .hero-photo span{position:absolute;bottom:12px;left:14px;color:#fff;letter-spacing:1.5px;font:700 10px ui-monospace,monospace;padding:7px 10px;background:#0009;border-radius:5px}
 @media(max-width:850px){.hero-photo{max-width:none}.hero-photo img{height:200px}}
 
+.hidden-trap{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;opacity:0!important;overflow:hidden!important}
+#sendEnquiryBtn:disabled{opacity:.65;cursor:wait}
+#formStatus{font-size:14px;margin-top:13px}
+#formStatus.form-error{color:#fca5a5;border-color:#ef4444;background:rgba(239,68,68,.09)}
+#formStatus.form-success{color:#86efac;border-color:#22c55e;background:rgba(34,197,94,.09)}
+#formStatus.form-pending{color:var(--cyan)}
 </style>
 </head>
 
@@ -761,29 +767,29 @@ details[open] summary:after{content:"−"}
     <div class="eyebrow">06 / Request for Quotation</div>
     <h2>Let's Build Your Next Project.</h2>
     <p>
-      Prepare your manufacturing requirements using
-      our digital quotation request generator.
+      Tell us what you need, even anonymously. Your enquiry will be sent privately to the AKSA team once online delivery is configured.
     </p>
   </div>
 
   <div class="two-column">
 
     <div class="card">
-      <h3>Project Enquiry</h3>
+      <h3>Send a Private Project Enquiry</h3>
+      <p class="small">Name, company, email and phone are optional. You can send a message without identifying yourself. If you want a reply, include a contact method.</p>
 
       <form id="rfqForm">
 
-        <label for="customer">Your Name</label>
-        <input id="customer" required>
+        <label for="customer">Your Name (optional)</label>
+        <input id="customer" maxlength="100" autocomplete="name" placeholder="Anonymous">
 
-        <label for="company">Company Name</label>
-        <input id="company">
+        <label for="company">Company Name (optional)</label>
+        <input id="company" maxlength="120" autocomplete="organization">
 
-        <label for="email">Email Address</label>
-        <input id="email" type="email" required>
+        <label for="email">Email Address (optional, for a reply)</label>
+        <input id="email" type="email" maxlength="254" autocomplete="email">
 
-        <label for="phone">Phone Number</label>
-        <input id="phone" type="tel">
+        <label for="phone">Phone Number (optional)</label>
+        <input id="phone" type="tel" maxlength="40" autocomplete="tel">
 
         <label for="service">Required Service</label>
         <select id="service">
@@ -798,13 +804,15 @@ details[open] summary:after{content:"−"}
           min="1" value="1" required>
 
         <label for="requirements">Project Requirements</label>
-        <textarea id="requirements" required
-          placeholder="Material, dimensions, tolerances, delivery requirements...">
+        <textarea id="requirements" required minlength="15" maxlength="5000"
+          placeholder="Describe your small or heavy machining requirement, material, drawings and tolerances...">
         </textarea>
 
-        <button type="submit" style="margin-top:20px">
-          Download Quotation Request
+        <div class="hidden-trap" aria-hidden="true"><label for="website">Leave this blank</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <button type="submit" id="sendEnquiryBtn" style="margin-top:20px">
+          Send Enquiry Privately →
         </button>
+        <p class="small">Messages are sent to AKSA by email, not published on the website. Contact details are optional; the hosting and email providers may process technical metadata.</p>
 
         <p id="formStatus" role="status"></p>
 
@@ -825,10 +833,7 @@ details[open] summary:after{content:"−"}
         <p>✓ Expected delivery schedule</p>
 
         <p class="small">
-          The form creates a local text file.
-          It does not transmit your information.
-          Share the file and drawings with your
-          AKSA Technology representative.
+          Your enquiry is delivered privately when our email service is active. You can remain unnamed, but without a contact method we cannot reply. Do not include confidential drawings or sensitive personal information in the message.
         </p>
       </div>
     </div>
@@ -960,51 +965,39 @@ document.querySelectorAll("[data-service]").forEach(link => {
   });
 });
 
-// QUOTATION REQUEST GENERATOR
-
-$("rfqForm").addEventListener("submit", event => {
+// PRIVATE ENQUIRY FORM — no file downloads
+$("rfqForm").addEventListener("submit", async event => {
   event.preventDefault();
-
-  const fields = [
-    ["Customer", "customer"],
-    ["Company", "company"],
-    ["Email", "email"],
-    ["Phone", "phone"],
-    ["Service", "service"],
-    ["Quantity", "quantity"],
-    ["Requirements", "requirements"]
-  ];
-
-  const content = [
-    "AKSA TECHNOLOGY",
-    "REQUEST FOR QUOTATION",
-    "Date: " + new Date().toLocaleDateString("en-IN"),
-    "",
-    ...fields.map(([label, id]) =>
-      label + ": " + $(id).value.trim()
-    ),
-    "",
-    "This document is an enquiry, not a confirmed quotation."
-  ].join("\n");
-
-  const blob = new Blob([content], {
-    type: "text/plain;charset=utf-8"
-  });
-
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-
-  link.href = url;
-  link.download = "AKSA-RFQ-" + Date.now() + ".txt";
-
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-
-  $("formStatus").textContent =
-    "Request generated. Share the downloaded file with your representative.";
+  const button = $("sendEnquiryBtn");
+  const status = $("formStatus");
+  const fields = ["customer", "company", "email", "phone", "service", "requirements", "website"];
+  const payload = Object.fromEntries(fields.map(id => [id, $(id).value.trim()]));
+  payload.quantity = Number($("quantity").value);
+  status.textContent = "Sending your enquiry...";
+  status.className = "form-pending";
+  button.disabled = true;
+  button.textContent = "Sending...";
+  try {
+    const response = await fetch("/api/enquiry", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(payload)
+    });
+    let result = {};
+    try { result = await response.json(); } catch {}
+    if (!response.ok || !result.ok) {
+      throw new Error(result.error || "Enquiry service is unavailable. Please try again.");
+    }
+    status.textContent = "✓ Enquiry sent privately. Thank you for contacting AKSA Technology.";
+    status.className = "form-success";
+    $("rfqForm").reset();
+  } catch (error) {
+    status.textContent = error.message || "Could not send. Please try again.";
+    status.className = "form-error";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Send Enquiry Privately →";
+  }
 });
 
 // CNC TOOLPATH VISUALIZATION
