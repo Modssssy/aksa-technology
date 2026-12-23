@@ -1,8 +1,8 @@
-name: Import AKSA Workshop Photos
-
+name: Import AKSA Workshop Photos & Videos
 on:
   push:
     paths:
+      - 'incoming/*.zip'
       - 'incoming/*.7z'
   workflow_dispatch:
 
@@ -14,43 +14,56 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  import-photos:
+  import-media:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
         with:
           persist-credentials: true
-      - name: Install archive and imaging tools
+      - name: Install media tools
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y p7zip-full
           python -m pip install --quiet Pillow
-      - name: Extract uploaded 7z archive
+      - name: Extract media safely
         shell: bash
         run: |
+          set -euo pipefail
           mkdir -p .photo-import
-          found=0
-          for archive in incoming/*.7z; do
+          for archive in incoming/*.zip incoming/*.7z; do
             if [ -f "$archive" ]; then
-              found=1
+              echo "Extracting $archive"
               7z x -y -o.photo-import "$archive"
             fi
           done
-          if [ "$found" = 0 ]; then
-            echo "No .7z files found under incoming/; no import needed."
-          fi
-      - name: Convert photographs to optimized website assets
-        run: python scripts/import-gallery.py .photo-import
-      - name: Commit gallery images and remove source archive
+      - name: Import optimized photos and videos
         shell: bash
         run: |
+          set -euo pipefail
+          if [ -d .photo-import/assets/aksa-photos ]; then
+            mkdir -p assets/aksa-photos
+            cp -a .photo-import/assets/aksa-photos/. assets/aksa-photos/
+          fi
+          if [ -d .photo-import/assets/aksa-videos ]; then
+            mkdir -p assets/aksa-videos
+            cp -a .photo-import/assets/aksa-videos/. assets/aksa-videos/
+          fi
+          # Raw ZIP archives: convert original JPGs with the existing importer.
+          python scripts/import-gallery.py .photo-import
+          echo "Photos: $(find assets/aksa-photos -maxdepth 1 -type f -name '*.webp' | wc -l)"
+          echo "Videos: $(find assets/aksa-videos -maxdepth 1 -type f -name '*.mp4' 2>/dev/null | wc -l)"
+      - name: Commit website media
+        shell: bash
+        run: |
+          set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add assets/aksa-photos index.html 2>/dev/null || true
-          git rm -f --ignore-unmatch incoming/*.7z || true
+          git add assets/aksa-photos assets/aksa-videos index.html 2>/dev/null || true
+          git rm -f --ignore-unmatch incoming/*.zip incoming/*.7z || true
           if git diff --cached --quiet; then
-            echo 'Nothing changed.'
+            echo 'Nothing to commit.'
           else
-            git commit -m 'Import real AKSA workshop photos into responsive gallery'
+            git commit -m 'Publish real AKSA workshop photos and videos'
             git push
           fi
