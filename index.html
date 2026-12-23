@@ -491,6 +491,75 @@ details[open] summary:after{content:"−"}
 .brand-logos span{border:1px solid var(--border);border-radius:9px;padding:10px 17px;font-weight:850;letter-spacing:2px;color:var(--text)}
 @media(max-width:650px){.spec-highlight,.machine-spec-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.blueprint svg path[stroke="#8af0ff"]{animation:none}}
+
+/* AKSA full-site refresh: stronger visual hierarchy and engineered capacity content */
+.hero-v3{min-height:670px;gap:6%;align-items:center}
+.hero-v3 .hero-copy{position:relative;z-index:2}
+.hero-v3 h1{max-width:730px}
+.hero-v3 .hero-disclaimer{font-size:11px;line-height:1.5;margin-top:14px;max-width:520px}
+.hero-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:36px;padding-top:25px;border-top:1px solid var(--border);gap:15px;max-width:610px}
+.hero-facts strong{font-size:clamp(27px,3.2vw,42px);font-weight:850;line-height:1.1;display:block;color:var(--cyan);letter-spacing:-.05em}
+.hero-facts span{display:block;color:var(--muted);font-size:12px;margin-top:7px;line-height:1.5}
+.hero-media{position:relative;min-width:0}
+.hero-feature-photo{height:500px;border-radius:23px;overflow:hidden;border:1px solid var(--border);position:relative;box-shadow:0 35px 65px #0009}
+.hero-feature-photo img{height:100%;width:100%;object-fit:cover;filter:contrast(1.13) brightness(.76)}
+.hero-feature-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 37%,rgba(4,12,24,.9))}
+.photo-cover{position:absolute;z-index:2;bottom:35px;left:32px;right:25px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.photo-cover>span{color:#6adef1;font:700 11px monospace;letter-spacing:2px}
+.photo-cover strong{font-size:31px;line-height:1.1;letter-spacing:-1px;color:white}
+.photo-cover small{color:#c4cfd8;font-size:11px}
+.hero-mini-technical{margin:-54px 20px 0 auto;background:var(--panel);border:1px solid #4b6982;border-radius:13px;padding:19px 22px;position:relative;z-index:3;width:85%;box-shadow:0 18px 45px #0007}
+.hero-mini-technical div{font-size:11px;letter-spacing:1.3px;color:var(--muted);font-weight:700}
+.hero-mini-technical strong{display:block;font-size:clamp(21px,2.3vw,28px);color:var(--accent);margin:8px 0 2px;line-height:1.2}
+.hero-mini-technical strong small{font-size:13px}
+.hero-mini-technical>span{color:var(--muted);font-size:12px}
+.hero-mini-technical a{color:var(--cyan);font-size:12px;font-weight:700;display:inline-block;margin-top:12px}
+.signal-dot{display:inline-block;width:7px;height:7px;background:#4adcb1;border-radius:50%;box-shadow:0 0 0 4px #4adcb122;margin-right:7px}
+.spec-highlight{grid-template-columns:repeat(4,minmax(0,1fr))}
+.longform-section{max-width:none;padding:90px max(4%,calc((100vw - 1215px)/2));background:linear-gradient(125deg,#0b1b2c,#101a25 55%,#172c39);border-top:1px solid #263c50;border-bottom:1px solid #263c50}
+.longform-layout{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;max-width:1280px;margin:auto}
+.longform-layout h2{font-size:clamp(36px,4.4vw,57px);line-height:1.08;letter-spacing:-.055em;margin:16px 0 20px}
+.longform-layout h2 span{color:#ffab60}
+.longform-layout p{line-height:1.9;color:#bbcbda}
+.longform-points{margin:25px 0;display:grid;gap:12px}
+.longform-points div{display:flex;align-items:center;gap:16px;font-size:14px;color:#dde8f3}
+.longform-points b{color:#ffc087;font:700 12px monospace;border:1px solid #58738e;border-radius:8px;padding:7px 11px}
+.longform-visual{background:#091625;border:1px solid #385367;border-radius:20px;padding:14px;box-shadow:0 30px 65px #0005}
+.longform-visual svg{display:block;width:100%;border-radius:13px;overflow:hidden}
+.longform-visual-caption{font-size:11px;color:#a8c0d1;padding:12px 9px 5px;text-align:center}
+.capacity-table-wrap{margin:30px 0;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:23px}
+.capacity-table-wrap h3{font-size:21px;margin:0 0 6px}
+.capacity-table-scroll{width:100%;overflow-x:auto}
+.capacity-table{width:100%;border-collapse:collapse;white-space:nowrap;min-width:640px;font-size:13px;text-align:left;margin-top:15px}
+.capacity-table th{background:rgba(92,188,214,.10);color:var(--cyan);font-size:11px;letter-spacing:.8px;text-transform:uppercase}
+.capacity-table th,.capacity-table td{border-bottom:1px solid var(--border);padding:13px 14px}
+.capacity-table td:first-child{font-weight:750}
+.quality-v3{position:relative}
+.qc-layout{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.qc-document{background:#e8f1f5;color:#173348;border-radius:18px;overflow:hidden;box-shadow:0 25px 65px #0006;transform:rotate(-1deg);transition:transform .3s}
+.qc-document:hover{transform:rotate(0deg)}
+.qc-top{background:#1e3b50;color:white;padding:18px 22px;display:flex;justify-content:space-between;gap:12px;font:700 11px monospace;letter-spacing:1.3px}
+.qc-top span{color:#73dcec}
+.qc-doc-head{padding:22px 25px 5px;display:flex;flex-direction:column}
+.qc-doc-head strong{font-size:26px;line-height:1.2}
+.qc-doc-head small{font-size:12px;color:#547186}
+.qc-drawing{padding:2px 20px}.qc-drawing svg{width:100%;height:auto;display:block}
+.qc-sample{width:calc(100% - 45px);margin:0 22px 22px;border-collapse:collapse;text-align:left;font-size:12px}
+.qc-sample th,.qc-sample td{padding:9px;border:1px solid #a9c0ce}
+.qc-sample th{background:#d3e4eb}
+.qc-stamp{text-align:right;color:#327487;letter-spacing:1.4px;font:800 11px monospace;padding:0 23px 20px}
+.qc-copy h3{font-size:clamp(24px,3vw,35px);letter-spacing:-.04em}
+.qc-steps{display:grid;gap:19px;margin:25px 0}
+.qc-steps>div{display:flex;gap:17px}
+.qc-steps>div>span{color:var(--accent);font:800 16px monospace}
+.qc-steps strong{font-size:16px}
+.qc-steps p{font-size:13px;margin:3px 0}
+.qc-copy>.small{margin-top:19px}
+@media(max-width:1150px){.spec-highlight{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-feature-photo{height:450px}}
+@media(max-width:850px){.hero-v3,.longform-layout,.qc-layout{grid-template-columns:1fr}.hero-feature-photo{height:350px}.hero-mini-technical{width:90%}.longform-section{padding:70px 5%}.qc-document{transform:none}}
+@media(max-width:540px){.hero-facts{gap:8px}.hero-facts strong{font-size:27px}.hero-facts span{font-size:11px}.hero-feature-photo{height:310px}.photo-cover{left:20px;bottom:20px}.photo-cover strong{font-size:25px}.hero-mini-technical{margin:-30px 10px 0 auto}.spec-highlight{grid-template-columns:1fr}.qc-top{font-size:9px}.qc-doc-head strong{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.qc-document{transition:none}}
+
 </style>
 </head>
 
@@ -521,67 +590,76 @@ details[open] summary:after{content:"−"}
   </nav>
 </header>
 
-<section class="hero" id="home">
-
-  <div>
-    <div class="eyebrow">Precision Manufacturing & Engineering</div>
-
-    <h1>Engineered for <span>Precision.</span></h1>
-
-    <p>
-      CNC milling, heavy machining and industrial
-      engineering solutions. Turning complex engineering
-      requirements into carefully manufactured components.
-    </p>
-
+<section class="hero hero-v3" id="home">
+  <div class="hero-copy">
+    <div class="eyebrow">AKSA Technology • CNC Machining Solutions</div>
+    <h1>From Small Parts to <span>6-Metre Jobs.</span></h1>
+    <p>Precision CNC milling, complex industrial machining and large-component projects. Explore our machine travels, 10-tonne load-handling capability, angular head machining and QC reporting.</p>
     <div class="actions">
-      <a class="btn" href="#contact">Request a Quote →</a>
-      <a class="btn secondary" href="#capabilities">
-        Explore Capabilities
-      </a>
+      <a class="btn" href="#contact">Send Part &amp; Drawing ↗</a>
+      <a class="btn secondary" href="#machine-specifications">Explore Machine Capacity ↓</a>
     </div>
-<div class="hero-photo"><img src="assets/precision-machining.jpg" alt="CNC machine cutting metal — illustrative industry photograph" fetchpriority="high"><span>INDUSTRIAL MACHINING / PHOTO EXAMPLE</span></div>
+    <div class="hero-facts" aria-label="AKSA machining capability highlights">
+      <div><strong>6 m</strong><span>Component length capability*</span></div>
+      <div><strong>10 t</strong><span>Load-handling capability*</span></div>
+      <div><strong>4</strong><span>Listed travel configurations</span></div>
+    </div>
+    <p class="hero-disclaimer">*Job dimensions, handling, machine selection and feasibility are confirmed during engineering review.</p>
   </div>
-
-  <div class="machine-panel">
-    <div class="panel-top">
-      <span>AKSA / CNC VISUALIZER</span>
-      <span style="color:#22d3ee">SIMULATION</span>
+  <div class="hero-media">
+    <div class="hero-feature-photo">
+      <img src="assets/precision-machining.jpg" alt="Illustrative photograph of precision machining equipment" width="780" height="570" fetchpriority="high">
+      <div class="photo-cover"><span>AKSA / PRECISION ENGINEERING</span><strong>Built around the drawing.</strong><small>Illustrative industry photography</small></div>
     </div>
-
-    <canvas id="cncCanvas"
-      aria-label="Illustrative animated CNC toolpath">
-    </canvas>
-
-    <div class="machine-status">
-      <div>
-        <strong id="axisX">0.00</strong>
-        X AXIS
-      </div>
-      <div>
-        <strong id="axisY">0.00</strong>
-        Y AXIS
-      </div>
-      <div>
-        <strong>DEMO</strong>
-        MODE
-      </div>
-    </div>
-
-    <div style="padding:15px;text-align:center">
-      <button class="secondary" id="simulationBtn">
-        Pause Simulation
-      </button>
+    <div class="hero-mini-technical">
+      <div><span class="signal-dot"></span> CAPABILITY HIGHLIGHTS</div>
+      <strong>4000 × 2000 × 1000 <small>mm</small></strong>
+      <span>Largest listed X × Y × Z travel configuration</span>
+      <a href="#machine-specifications">View all sizes ↗</a>
     </div>
   </div>
-
 </section>
 
 <div class="trust-strip" aria-label="Engineering service focus">
 <div class="trust-item"><i aria-hidden="true">⌖</i><div><strong>Drawing-led manufacturing</strong><small>Engineering specifications first</small></div></div>
 <div class="trust-item"><i aria-hidden="true">▣</i><div><strong>Heavy machining enquiries</strong><small>Discuss dimensions and feasibility</small></div></div>
 <div class="trust-item"><i aria-hidden="true">◈</i><div><strong>Quality-focused workflow</strong><small>Plan, machine and inspect</small></div></div></div>
-<section id="machine-specifications" class="machine-specifications"><div class="section-heading"><div class="eyebrow">Machine Capacity / Verified user-provided details</div><h2>CNC Machine Travel & Heavy Handling.</h2><p>Four stated machine travel configurations plus capability to machine components up to 6 metres in length. Dimensions below are X × Y × Z axis travels in millimetres—not maximum part-length guarantees. Confirm component geometry, fixturing, handling and the specific machine setup before quotation.</p></div><div class="spec-highlight"><div><strong>UP TO 6 METRES</strong><span>Long-component machining capability; handling and setup depend on the job. This is not a 6-metre axis travel specification.</span></div><div><strong>10 TONNES</strong><span>Maximum stated load-handling capability, subject to equipment and job assessment</span></div><div><strong>ANGULAR HEAD</strong><span>Angular head machining capability available</span></div><div><strong>QC REPORTS</strong><span>Inspection reporting capability available; confirm required format</span></div></div><div class="machine-spec-grid"><article class="machine-spec-card" data-size="small"><div class="blueprint"><svg viewBox="0 0 520 300" role="img" aria-label="Technical perspective sketch showing CNC machine envelope for travel 800 × 500 × 500 millimetres" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="g0" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#183d4e" stroke-width=".6"/></pattern></defs><rect width="520" height="300" fill="#081b2b"/><rect width="520" height="300" fill="url(#g0)"/><path d="M100 230h290l45-30H145z" fill="#183e50" stroke="#55c5df" stroke-width="2"/><path d="M100 230v18h290v-18M390 230l45-30v18l-45 30" fill="#102e41" stroke="#55c5df" stroke-width="1.6"/><path d="M125 205h225l30-21H155z" fill="#4f6d7d" stroke="#aed1dd" stroke-width="2"/><path d="M125 205v15h225v-15M350 205l30-21v14l-30 22" fill="#294a5e" stroke="#aed1dd"/><path d="M155 184V75L185 63H380V184M155 75L380 63M380 63V184" fill="none" stroke="#8af0ff" stroke-width="2.6" stroke-dasharray="6 5"/><path d="M184 63V184M184 63L155 75" fill="none" stroke="#8af0ff" stroke-width="2" stroke-dasharray="6 5"/><path d="M211 50v80" stroke="#ff9a43" stroke-width="10"/><path d="M207 47h8l-4-14z" fill="#ffc174"/><rect x="193" y="33" width="37" height="38" rx="5" fill="#7895a2" stroke="#b3d6e2"/><path d="M115 266H385M115 263v6M385 263v6M410 204V75M407 204h6M407 75h6" stroke="#ffb45d" stroke-width="1.5"/><g fill="#bce7f0" font-family="ui-monospace,monospace" font-size="14"><text x="25" y="30">AKSA  /  CNC TRAVEL SCHEMATIC</text><text x="25" y="54" fill="#ffbd6d">800 × 500 × 500 mm</text><text x="400" y="164" font-size="12">Z</text><text x="242" y="283" font-size="12">X</text><text x="395" y="225" font-size="12">Y</text></g><text x="18" y="289" fill="#6b9aaa" font-family="monospace" font-size="10">SCHEMATIC • NOT TO SCALE</text></svg></div><div class="spec-info"><span class="eyebrow">MACHINE TRAVEL • MM</span><h3>800 × 500 × 500</h3><p>Compact CNC machining — three-axis travel dimensions (X × Y × Z).</p><a href="#contact" class="showcase-link">Enquire about this capacity ↗</a></div></article><article class="machine-spec-card" data-size="small"><div class="blueprint"><svg viewBox="0 0 520 300" role="img" aria-label="Technical perspective sketch showing CNC machine envelope for travel 850 × 500 × 500 millimetres" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="g1" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#183d4e" stroke-width=".6"/></pattern></defs><rect width="520" height="300" fill="#081b2b"/><rect width="520" height="300" fill="url(#g1)"/><path d="M100 230h290l45-30H145z" fill="#183e50" stroke="#55c5df" stroke-width="2"/><path d="M100 230v18h290v-18M390 230l45-30v18l-45 30" fill="#102e41" stroke="#55c5df" stroke-width="1.6"/><path d="M125 205h225l30-21H155z" fill="#4f6d7d" stroke="#aed1dd" stroke-width="2"/><path d="M125 205v15h225v-15M350 205l30-21v14l-30 22" fill="#294a5e" stroke="#aed1dd"/><path d="M155 184V68L185 56H380V184M155 68L380 56M380 56V184" fill="none" stroke="#8af0ff" stroke-width="2.6" stroke-dasharray="6 5"/><path d="M184 56V184M184 56L155 68" fill="none" stroke="#8af0ff" stroke-width="2" stroke-dasharray="6 5"/><path d="M211 43v80" stroke="#ff9a43" stroke-width="10"/><path d="M207 40h8l-4-14z" fill="#ffc174"/><rect x="193" y="26" width="37" height="38" rx="5" fill="#7895a2" stroke="#b3d6e2"/><path d="M115 266H385M115 263v6M385 263v6M410 204V68M407 204h6M407 68h6" stroke="#ffb45d" stroke-width="1.5"/><g fill="#bce7f0" font-family="ui-monospace,monospace" font-size="14"><text x="25" y="30">AKSA  /  CNC TRAVEL SCHEMATIC</text><text x="25" y="54" fill="#ffbd6d">850 × 500 × 500 mm</text><text x="400" y="164" font-size="12">Z</text><text x="242" y="283" font-size="12">X</text><text x="395" y="225" font-size="12">Y</text></g><text x="18" y="289" fill="#6b9aaa" font-family="monospace" font-size="10">SCHEMATIC • NOT TO SCALE</text></svg></div><div class="spec-info"><span class="eyebrow">MACHINE TRAVEL • MM</span><h3>850 × 500 × 500</h3><p>Precision CNC machining — three-axis travel dimensions (X × Y × Z).</p><a href="#contact" class="showcase-link">Enquire about this capacity ↗</a></div></article><article class="machine-spec-card" data-size="large"><div class="blueprint"><svg viewBox="0 0 520 300" role="img" aria-label="Technical perspective sketch showing CNC machine envelope for travel 2500 × 1800 × 750 millimetres" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="g2" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#183d4e" stroke-width=".6"/></pattern></defs><rect width="520" height="300" fill="#081b2b"/><rect width="520" height="300" fill="url(#g2)"/><path d="M100 230h290l45-30H145z" fill="#183e50" stroke="#55c5df" stroke-width="2"/><path d="M100 230v18h290v-18M390 230l45-30v18l-45 30" fill="#102e41" stroke="#55c5df" stroke-width="1.6"/><path d="M125 205h225l30-21H155z" fill="#4f6d7d" stroke="#aed1dd" stroke-width="2"/><path d="M125 205v15h225v-15M350 205l30-21v14l-30 22" fill="#294a5e" stroke="#aed1dd"/><path d="M155 184V35L185 23H380V184M155 35L380 23M380 23V184" fill="none" stroke="#8af0ff" stroke-width="2.6" stroke-dasharray="6 5"/><path d="M184 23V184M184 23L155 35" fill="none" stroke="#8af0ff" stroke-width="2" stroke-dasharray="6 5"/><path d="M211 10v80" stroke="#ff9a43" stroke-width="10"/><path d="M207 7h8l-4-14z" fill="#ffc174"/><rect x="193" y="-7" width="37" height="38" rx="5" fill="#7895a2" stroke="#b3d6e2"/><path d="M115 266H385M115 263v6M385 263v6M410 204V35M407 204h6M407 35h6" stroke="#ffb45d" stroke-width="1.5"/><g fill="#bce7f0" font-family="ui-monospace,monospace" font-size="14"><text x="25" y="30">AKSA  /  CNC TRAVEL SCHEMATIC</text><text x="25" y="54" fill="#ffbd6d">2500 × 1800 × 750 mm</text><text x="400" y="164" font-size="12">Z</text><text x="242" y="283" font-size="12">X</text><text x="395" y="225" font-size="12">Y</text></g><text x="18" y="289" fill="#6b9aaa" font-family="monospace" font-size="10">SCHEMATIC • NOT TO SCALE</text></svg></div><div class="spec-info"><span class="eyebrow">MACHINE TRAVEL • MM</span><h3>2500 × 1800 × 750</h3><p>Large-format CNC machining — three-axis travel dimensions (X × Y × Z).</p><a href="#contact" class="showcase-link">Enquire about this capacity ↗</a></div></article><article class="machine-spec-card" data-size="large"><div class="blueprint"><svg viewBox="0 0 520 300" role="img" aria-label="Technical perspective sketch showing CNC machine envelope for travel 4000 × 2000 × 1000 millimetres" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="g3" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#183d4e" stroke-width=".6"/></pattern></defs><rect width="520" height="300" fill="#081b2b"/><rect width="520" height="300" fill="url(#g3)"/><path d="M100 230h290l45-30H145z" fill="#183e50" stroke="#55c5df" stroke-width="2"/><path d="M100 230v18h290v-18M390 230l45-30v18l-45 30" fill="#102e41" stroke="#55c5df" stroke-width="1.6"/><path d="M125 205h225l30-21H155z" fill="#4f6d7d" stroke="#aed1dd" stroke-width="2"/><path d="M125 205v15h225v-15M350 205l30-21v14l-30 22" fill="#294a5e" stroke="#aed1dd"/><path d="M155 184V18L185 6H380V184M155 18L380 6M380 6V184" fill="none" stroke="#8af0ff" stroke-width="2.6" stroke-dasharray="6 5"/><path d="M184 6V184M184 6L155 18" fill="none" stroke="#8af0ff" stroke-width="2" stroke-dasharray="6 5"/><path d="M211 -7v80" stroke="#ff9a43" stroke-width="10"/><path d="M207 -10h8l-4-14z" fill="#ffc174"/><rect x="193" y="-24" width="37" height="38" rx="5" fill="#7895a2" stroke="#b3d6e2"/><path d="M115 266H385M115 263v6M385 263v6M410 204V18M407 204h6M407 18h6" stroke="#ffb45d" stroke-width="1.5"/><g fill="#bce7f0" font-family="ui-monospace,monospace" font-size="14"><text x="25" y="30">AKSA  /  CNC TRAVEL SCHEMATIC</text><text x="25" y="54" fill="#ffbd6d">4000 × 2000 × 1000 mm</text><text x="400" y="164" font-size="12">Z</text><text x="242" y="283" font-size="12">X</text><text x="395" y="225" font-size="12">Y</text></g><text x="18" y="289" fill="#6b9aaa" font-family="monospace" font-size="10">SCHEMATIC • NOT TO SCALE</text></svg></div><div class="spec-info"><span class="eyebrow">MACHINE TRAVEL • MM</span><h3>4000 × 2000 × 1000</h3><p>Heavy CNC machining — three-axis travel dimensions (X × Y × Z).</p><a href="#contact" class="showcase-link">Enquire about this capacity ↗</a></div></article></div><div class="brand-bar"><b>Machine brands represented</b><div class="brand-logos"><span>COSMOS</span><span>STM</span><span>GLOBAL</span><span>AWEA</span></div><p class="small">Brands are listed separately because individual models and corresponding travel sizes have not been specified. The 10-tonne figure must not be interpreted as the load rating of every machine.</p></div></section>
+<section class="longform-section" id="large-component">
+  <div class="longform-layout">
+    <div>
+      <div class="eyebrow">Special capability / Large component work</div>
+      <h2>Big Workpieces.<br><span>Measured Capability.</span></h2>
+      <p>AKSA can undertake machining projects involving components up to <strong>6 metres long</strong>, subject to geometry, fixturing, access and process planning. This is a component-length capability; it is not a claim of 6000 mm machine travel.</p>
+      <div class="longform-points">
+        <div><b>01</b><span>Review your drawing, dimensions and material grade.</span></div>
+        <div><b>02</b><span>Assess setup, handling and the machining sequence.</span></div>
+        <div><b>03</b><span>Confirm achievable tolerances and inspection needs.</span></div>
+      </div>
+      <a class="btn" href="#contact">Discuss a large component ↗</a>
+    </div>
+    <div class="longform-visual">
+      <svg viewBox="0 0 690 440" role="img" aria-label="Conceptual engineering sketch of a long industrial component with six-metre capability annotation">
+        <defs><pattern id="sixGrid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#25455d" stroke-width=".8"/></pattern><linearGradient id="sixMetal" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#9fbed0"/><stop offset=".5" stop-color="#4d7890"/><stop offset="1" stop-color="#24475f"/></linearGradient></defs>
+        <rect width="690" height="440" rx="18" fill="#0b1c2d"/><rect width="690" height="440" fill="url(#sixGrid)"/>
+        <g stroke="#63d8ed" stroke-width="2.5"><path d="M82 258L492 258 594 201 187 201Z" fill="url(#sixMetal)"/><path d="M82 258v74l410 0v-74M492 332l102-56v-75l-102 57" fill="#213e54"/><path d="M127 231L525 231M149 213l-1 108M258 210v116M369 211v116" opacity=".3"/></g>
+        <g stroke="#ffad5a" stroke-width="2.5" fill="none"><path d="M84 361H490M84 352v18M490 352v18"/><path d="M100 370l-16-9 16-9M475 352l16 9-16 9"/></g>
+        <g fill="#d4e9f2" font-family="ui-monospace,monospace"><text x="30" y="38" font-size="14" fill="#67d9e8">LONG-COMPONENT WORK / CONCEPT</text><text x="287" y="397" text-anchor="middle" fill="#ffb876" font-size="23" font-weight="bold">UP TO 6 METRES</text><text x="29" y="422" font-size="12" fill="#8fa8ba">ILLUSTRATIVE • NOT TO SCALE</text></g>
+        <circle cx="555" cy="100" r="57" fill="none" stroke="#398da8" stroke-width="2" stroke-dasharray="4 8"/><path d="M538 100h34M555 83v34" stroke="#f8a45c" stroke-width="3"/>
+      </svg>
+      <div class="longform-visual-caption">Conceptual engineering illustration — not a machine photograph or approved setup drawing.</div>
+    </div>
+  </div>
+</section>
+
+<section id="machine-specifications" class="machine-specifications"><div class="section-heading"><div class="eyebrow">Machine Capacity / Verified user-provided details</div><h2>CNC Machine Travel & Heavy Handling.</h2><p>Four stated machine travel configurations plus capability to machine components up to 6 metres in length. Dimensions below are X × Y × Z axis travels in millimetres—not maximum part-length guarantees. Confirm component geometry, fixturing, handling and the specific machine setup before quotation.</p></div><div class="spec-highlight"><div><strong>UP TO 6 METRES</strong><span>Long-component machining capability; handling and setup depend on the job. This is not a 6-metre axis travel specification.</span></div><div><strong>10 TONNES</strong><span>Maximum stated load-handling capability, subject to equipment and job assessment</span></div><div><strong>ANGULAR HEAD</strong><span>Angular head machining capability available</span></div><div><strong>QC REPORTS</strong><span>Inspection reporting capability available; confirm required format</span></div></div><div class="machine-spec-grid"><article class="machine-spec-card" data-size="small"><div class="blueprint"><svg viewBox="0 0 520 300" role="img" aria-label="Technical perspective sketch showing CNC machine envelope for travel 800 × 500 × 500 millimetres" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="g0" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#183d4e" stroke-width=".6"/></pattern></defs><rect width="520" height="300" fill="#081b2b"/><rect width="520" height="300" fill="url(#g0)"/><path d="M100 230h290l45-30H145z" fill="#183e50" stroke="#55c5df" stroke-width="2"/><path d="M100 230v18h290v-18M390 230l45-30v18l-45 30" fill="#102e41" stroke="#55c5df" stroke-width="1.6"/><path d="M125 205h225l30-21H155z" fill="#4f6d7d" stroke="#aed1dd" stroke-width="2"/><path d="M125 205v15h225v-15M350 205l30-21v14l-30 22" fill="#294a5e" stroke="#aed1dd"/><path d="M155 184V75L185 63H380V184M155 75L380 63M380 63V184" fill="none" stroke="#8af0ff" stroke-width="2.6" stroke-dasharray="6 5"/><path d="M184 63V184M184 63L155 75" fill="none" stroke="#8af0ff" stroke-width="2" stroke-dasharray="6 5"/><path d="M211 50v80" stroke="#ff9a43" stroke-width="10"/><path d="M207 47h8l-4-14z" fill="#ffc174"/><rect x="193" y="33" width="37" height="38" rx="5" fill="#7895a2" stroke="#b3d6e2"/><path d="M115 266H385M115 263v6M385 263v6M410 204V75M407 204h6M407 75h6" stroke="#ffb45d" stroke-width="1.5"/><g fill="#bce7f0" font-family="ui-monospace,monospace" font-size="14"><text x="25" y="30">AKSA  /  CNC TRAVEL SCHEMATIC</text><text x="25" y="54" fill="#ffbd6d">800 × 500 × 500 mm</text><text x="400" y="164" font-size="12">Z</text><text x="242" y="283" font-size="12">X</text><text x="395" y="225" font-size="12">Y</text></g><text x="18" y="289" fill="#6b9aaa" font-family="monospace" font-size="10">SCHEMATIC • NOT TO SCALE</text></svg></div><div class="spec-info"><span class="eyebrow">MACHINE TRAVEL • MM</span><h3>800 × 500 × 500</h3><p>Compact CNC machining — three-axis travel dimensions (X × Y × Z).</p><a href="#contact" class="showcase-link">Enquire about this capacity ↗</a></div></article><article class="machine-spec-card" data-size="small"><div class="blueprint"><svg viewBox="0 0 520 300" role="img" aria-label="Technical perspective sketch showing CNC machine envelope for travel 850 × 500 × 500 millimetres" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="g1" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#183d4e" stroke-width=".6"/></pattern></defs><rect width="520" height="300" fill="#081b2b"/><rect width="520" height="300" fill="url(#g1)"/><path d="M100 230h290l45-30H145z" fill="#183e50" stroke="#55c5df" stroke-width="2"/><path d="M100 230v18h290v-18M390 230l45-30v18l-45 30" fill="#102e41" stroke="#55c5df" stroke-width="1.6"/><path d="M125 205h225l30-21H155z" fill="#4f6d7d" stroke="#aed1dd" stroke-width="2"/><path d="M125 205v15h225v-15M350 205l30-21v14l-30 22" fill="#294a5e" stroke="#aed1dd"/><path d="M155 184V68L185 56H380V184M155 68L380 56M380 56V184" fill="none" stroke="#8af0ff" stroke-width="2.6" stroke-dasharray="6 5"/><path d="M184 56V184M184 56L155 68" fill="none" stroke="#8af0ff" stroke-width="2" stroke-dasharray="6 5"/><path d="M211 43v80" stroke="#ff9a43" stroke-width="10"/><path d="M207 40h8l-4-14z" fill="#ffc174"/><rect x="193" y="26" width="37" height="38" rx="5" fill="#7895a2" stroke="#b3d6e2"/><path d="M115 266H385M115 263v6M385 263v6M410 204V68M407 204h6M407 68h6" stroke="#ffb45d" stroke-width="1.5"/><g fill="#bce7f0" font-family="ui-monospace,monospace" font-size="14"><text x="25" y="30">AKSA  /  CNC TRAVEL SCHEMATIC</text><text x="25" y="54" fill="#ffbd6d">850 × 500 × 500 mm</text><text x="400" y="164" font-size="12">Z</text><text x="242" y="283" font-size="12">X</text><text x="395" y="225" font-size="12">Y</text></g><text x="18" y="289" fill="#6b9aaa" font-family="monospace" font-size="10">SCHEMATIC • NOT TO SCALE</text></svg></div><div class="spec-info"><span class="eyebrow">MACHINE TRAVEL • MM</span><h3>850 × 500 × 500</h3><p>Precision CNC machining — three-axis travel dimensions (X × Y × Z).</p><a href="#contact" class="showcase-link">Enquire about this capacity ↗</a></div></article><article class="machine-spec-card" data-size="large"><div class="blueprint"><svg viewBox="0 0 520 300" role="img" aria-label="Technical perspective sketch showing CNC machine envelope for travel 2500 × 1800 × 750 millimetres" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="g2" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#183d4e" stroke-width=".6"/></pattern></defs><rect width="520" height="300" fill="#081b2b"/><rect width="520" height="300" fill="url(#g2)"/><path d="M100 230h290l45-30H145z" fill="#183e50" stroke="#55c5df" stroke-width="2"/><path d="M100 230v18h290v-18M390 230l45-30v18l-45 30" fill="#102e41" stroke="#55c5df" stroke-width="1.6"/><path d="M125 205h225l30-21H155z" fill="#4f6d7d" stroke="#aed1dd" stroke-width="2"/><path d="M125 205v15h225v-15M350 205l30-21v14l-30 22" fill="#294a5e" stroke="#aed1dd"/><path d="M155 184V35L185 23H380V184M155 35L380 23M380 23V184" fill="none" stroke="#8af0ff" stroke-width="2.6" stroke-dasharray="6 5"/><path d="M184 23V184M184 23L155 35" fill="none" stroke="#8af0ff" stroke-width="2" stroke-dasharray="6 5"/><path d="M211 10v80" stroke="#ff9a43" stroke-width="10"/><path d="M207 7h8l-4-14z" fill="#ffc174"/><rect x="193" y="-7" width="37" height="38" rx="5" fill="#7895a2" stroke="#b3d6e2"/><path d="M115 266H385M115 263v6M385 263v6M410 204V35M407 204h6M407 35h6" stroke="#ffb45d" stroke-width="1.5"/><g fill="#bce7f0" font-family="ui-monospace,monospace" font-size="14"><text x="25" y="30">AKSA  /  CNC TRAVEL SCHEMATIC</text><text x="25" y="54" fill="#ffbd6d">2500 × 1800 × 750 mm</text><text x="400" y="164" font-size="12">Z</text><text x="242" y="283" font-size="12">X</text><text x="395" y="225" font-size="12">Y</text></g><text x="18" y="289" fill="#6b9aaa" font-family="monospace" font-size="10">SCHEMATIC • NOT TO SCALE</text></svg></div><div class="spec-info"><span class="eyebrow">MACHINE TRAVEL • MM</span><h3>2500 × 1800 × 750</h3><p>Large-format CNC machining — three-axis travel dimensions (X × Y × Z).</p><a href="#contact" class="showcase-link">Enquire about this capacity ↗</a></div></article><article class="machine-spec-card" data-size="large"><div class="blueprint"><svg viewBox="0 0 520 300" role="img" aria-label="Technical perspective sketch showing CNC machine envelope for travel 4000 × 2000 × 1000 millimetres" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="g3" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#183d4e" stroke-width=".6"/></pattern></defs><rect width="520" height="300" fill="#081b2b"/><rect width="520" height="300" fill="url(#g3)"/><path d="M100 230h290l45-30H145z" fill="#183e50" stroke="#55c5df" stroke-width="2"/><path d="M100 230v18h290v-18M390 230l45-30v18l-45 30" fill="#102e41" stroke="#55c5df" stroke-width="1.6"/><path d="M125 205h225l30-21H155z" fill="#4f6d7d" stroke="#aed1dd" stroke-width="2"/><path d="M125 205v15h225v-15M350 205l30-21v14l-30 22" fill="#294a5e" stroke="#aed1dd"/><path d="M155 184V18L185 6H380V184M155 18L380 6M380 6V184" fill="none" stroke="#8af0ff" stroke-width="2.6" stroke-dasharray="6 5"/><path d="M184 6V184M184 6L155 18" fill="none" stroke="#8af0ff" stroke-width="2" stroke-dasharray="6 5"/><path d="M211 -7v80" stroke="#ff9a43" stroke-width="10"/><path d="M207 -10h8l-4-14z" fill="#ffc174"/><rect x="193" y="-24" width="37" height="38" rx="5" fill="#7895a2" stroke="#b3d6e2"/><path d="M115 266H385M115 263v6M385 263v6M410 204V18M407 204h6M407 18h6" stroke="#ffb45d" stroke-width="1.5"/><g fill="#bce7f0" font-family="ui-monospace,monospace" font-size="14"><text x="25" y="30">AKSA  /  CNC TRAVEL SCHEMATIC</text><text x="25" y="54" fill="#ffbd6d">4000 × 2000 × 1000 mm</text><text x="400" y="164" font-size="12">Z</text><text x="242" y="283" font-size="12">X</text><text x="395" y="225" font-size="12">Y</text></g><text x="18" y="289" fill="#6b9aaa" font-family="monospace" font-size="10">SCHEMATIC • NOT TO SCALE</text></svg></div><div class="spec-info"><span class="eyebrow">MACHINE TRAVEL • MM</span><h3>4000 × 2000 × 1000</h3><p>Heavy CNC machining — three-axis travel dimensions (X × Y × Z).</p><a href="#contact" class="showcase-link">Enquire about this capacity ↗</a></div></article></div><div class="capacity-table-wrap">
+<h3>Machine Travel Comparison</h3>
+<p class="small">Axis travels in millimetres. These are machine travel dimensions, not guaranteed part envelopes.</p>
+<div class="capacity-table-scroll"><table class="capacity-table"><thead><tr><th>Configuration</th><th>X travel</th><th>Y travel</th><th>Z travel</th><th>Application</th></tr></thead><tbody>
+<tr><td>Compact 01</td><td>800 mm</td><td>500 mm</td><td>500 mm</td><td>Smaller precision components</td></tr>
+<tr><td>Compact 02</td><td>850 mm</td><td>500 mm</td><td>500 mm</td><td>Small part machining</td></tr>
+<tr><td>Large 01</td><td>2500 mm</td><td>1800 mm</td><td>750 mm</td><td>Large industrial work</td></tr>
+<tr><td>Heavy 01</td><td>4000 mm</td><td>2000 mm</td><td>1000 mm</td><td>Heavy component machining</td></tr>
+</tbody></table></div></div><div class="brand-bar"><b>Machine brands represented</b><div class="brand-logos"><span>COSMOS</span><span>STM</span><span>GLOBAL</span><span>AWEA</span></div><p class="small">Brands are listed separately because individual models and corresponding travel sizes have not been specified. The 10-tonne figure must not be interpreted as the load rating of every machine.</p></div></section>
 <section id="machine-showcase" class="showcase-section"><div class="section-heading"><div class="eyebrow">Machine Showcase / From Compact to Heavy Duty</div><h2>Every Component Deserves the Right Approach.</h2><p>Explore examples of smaller-scale and industrial machining requirements. These are conceptual equipment illustrations, not photographs of verified AKSA machines or a confirmed equipment inventory.</p></div><div class="machine-filters" role="group" aria-label="Filter machine showcase"><button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All equipment</button><button type="button" class="filter-btn" data-filter="small" aria-pressed="false">Small machines</button><button type="button" class="filter-btn" data-filter="large" aria-pressed="false">Heavy & industrial</button></div><div class="showcase-grid"><article class="showcase-card" data-scale="small"><div class="showcase-picture photo-picture"><img class="machine-photo" src="assets/cnc-milling.jpg" alt="CNC milling spindle machining a metal component — illustrative industry photograph" loading="lazy" decoding="async"><div class="photo-label">ILLUSTRATIVE INDUSTRY PHOTO</div></div><div class="showcase-content"><div class="showcase-type">SMALL MACHINES / Compact workpieces</div><h3>Compact CNC Milling</h3><p>Explore small-format CNC milling for brackets, plates, prototypes and detailed machined parts. Final suitability depends on material, tolerance and available equipment.</p><a href="#contact" data-service="Custom Components" class="showcase-link">Discuss this requirement <span aria-hidden="true">↗</span></a></div></article>
 <article class="showcase-card" data-scale="small"><div class="showcase-picture photo-picture"><img class="machine-photo" src="assets/precision-machining.jpg" alt="Industrial machining cutting a metal part — illustrative industry photograph" loading="lazy" decoding="async"><div class="photo-label">ILLUSTRATIVE INDUSTRY PHOTO</div></div><div class="showcase-content"><div class="showcase-type">SMALL MACHINES / Hole-making operations</div><h3>Drilling & Tapping</h3><p>Discuss drilled holes, threads, hole patterns and repeatability requirements. Provide hole specifications, material and drawings for assessment.</p><a href="#contact" data-service="Custom Components" class="showcase-link">Discuss this requirement <span aria-hidden="true">↗</span></a></div></article>
 <article class="showcase-card" data-scale="small"><div class="showcase-picture photo-picture"><img class="machine-photo" src="assets/metal-cutting.jpg" alt="CNC machining close-up of aluminum workpiece — illustrative industry photograph" loading="lazy" decoding="async"><div class="photo-label">ILLUSTRATIVE INDUSTRY PHOTO</div></div><div class="showcase-content"><div class="showcase-type">SMALL MACHINES / Small component work</div><h3>Precision Bench Components</h3><p>For enquiry-stage review of compact mechanical components, fittings and small-batch parts requiring careful dimensional control.</p><a href="#contact" data-service="Custom Components" class="showcase-link">Discuss this requirement <span aria-hidden="true">↗</span></a></div></article>
@@ -750,48 +828,29 @@ details[open] summary:after{content:"−"}
   </div>
 </section>
 
-<section id="quality">
-
-  <div class="section-heading">
-    <div class="eyebrow">03 / Manufacturing Workflow</div>
-    <h2>From Drawing to Component</h2>
-    <p>A proposed workflow for customer manufacturing enquiries.</p>
-  </div>
-
-  <div class="grid steps">
-
-    <div class="card">
-      <h3>Requirement Review</h3>
-      <p>
-        Review drawings, dimensions, material
-        and required tolerances.
-      </p>
+<section id="quality" class="quality-v3">
+  <div class="section-heading"><div class="eyebrow">Quality assurance / Inspection reporting</div><h2>Quality You Can Review.</h2><p>Discuss the inspection requirements for your component, from critical dimensions to the QC report format required for your order.</p></div>
+  <div class="qc-layout">
+    <div class="qc-document" aria-label="Illustrative quality inspection report">
+      <div class="qc-top"><b>AKSA / QC WORKSHEET</b><span>EXAMPLE FORMAT</span></div>
+      <div class="qc-doc-head"><strong>Dimensional Inspection</strong><small>Illustrative report layout — not an actual measured result</small></div>
+      <div class="qc-drawing">
+        <svg viewBox="0 0 380 190" role="img" aria-label="Technical sketch of a machined mounting plate with dimensions"><rect x="67" y="43" width="242" height="104" rx="9" fill="#28465a" stroke="#71dbe9" stroke-width="2"/><rect x="116" y="65" width="143" height="61" rx="3" fill="#183044" stroke="#8dc3d2"/><g fill="#0a1c2a" stroke="#f6b56e" stroke-width="2"><circle cx="90" cy="66" r="8"/><circle cx="285" cy="66" r="8"/><circle cx="90" cy="125" r="8"/><circle cx="285" cy="125" r="8"/></g><g stroke="#ffb56c" fill="none" stroke-width="1.4"><path d="M67 29H309M67 23v12M309 23v12M326 43v104M320 43h13M320 147h13"/></g><g fill="#bedce8" font-family="monospace" font-size="12"><text x="165" y="22">LENGTH</text><text x="345" y="98">W</text><text x="160" y="181">CONCEPT DRAWING</text></g></svg>
+      </div>
+      <table class="qc-sample"><thead><tr><th>Check</th><th>Requirement</th><th>Result</th></tr></thead><tbody><tr><td>Critical dimensions</td><td>Per drawing</td><td>At inspection</td></tr><tr><td>Hole locations</td><td>Per drawing</td><td>At inspection</td></tr><tr><td>Surface finish</td><td>As agreed</td><td>At inspection</td></tr></tbody></table>
+      <div class="qc-stamp">QC REPORTING AVAILABLE</div>
     </div>
-
-    <div class="card">
-      <h3>Process Planning</h3>
-      <p>
-        Evaluate machining feasibility, tooling
-        and production requirements.
-      </p>
+    <div class="qc-copy">
+      <h3>From drawing to delivery.</h3>
+      <div class="qc-steps">
+        <div><span>01</span><div><strong>Drawing &amp; tolerance review</strong><p>Agree on component dimensions, material and inspection criteria.</p></div></div>
+        <div><span>02</span><div><strong>Process and setup planning</strong><p>Consider fixturing, angular head access and large-component handling.</p></div></div>
+        <div><span>03</span><div><strong>Manufacturing and measurement</strong><p>Check the agreed critical features during production and inspection.</p></div></div>
+        <div><span>04</span><div><strong>QC reporting</strong><p>Discuss inspection records and report requirements for your project.</p></div></div>
+      </div>
+      <a class="btn secondary" href="#contact">Send drawing for feasibility review ↗</a>
+      <p class="small">The example report is a design illustration. No certifications, tolerance values or inspection results are claimed here.</p>
     </div>
-
-    <div class="card">
-      <h3>Manufacturing</h3>
-      <p>
-        Plan machining operations according
-        to agreed specifications.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>Quality Inspection &amp; QC Reporting</h3>
-      <p>
-        Agree on dimensional inspection
-        and acceptance requirements.
-      </p>
-    </div>
-
   </div>
 </section>
 
