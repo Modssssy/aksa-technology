@@ -30,7 +30,7 @@ const category=inspectionIds.has(n)?"inspection":componentIds.has(n)?"components
 const name="499900681388576"+n,src="assets/aksa-photos/"+name+".webp",thumb="assets/aksa-photos/thumbs/"+name+".webp";
 const card=document.createElement("article");card.className="media-card";card.dataset.category=category;card.hidden=true;
 const a=document.createElement("a");a.href=src;a.target="_blank";a.rel="noopener noreferrer";a.title="Open full-sized workshop photo";
-const img=document.createElement("img");img.loading="lazy";img.decoding="async";img.width=480;img.height=340;img.alt=labels[category]+" — AKSA workshop photo";img.src=thumb;
+const img=document.createElement("img");img.loading="eager";img.decoding="async";img.width=480;img.height=340;img.alt=labels[category]+" — AKSA workshop photo";img.src=thumb;
 a.appendChild(img);
 const cap=document.createElement("div");cap.className="caption";const b=document.createElement("b");b.textContent=labels[category];const small=document.createElement("small");small.textContent="AKSA / "+String(n);cap.append(b,small);card.append(a,cap);gallery.append(card);
 img.onload=()=>{card.dataset.loaded="1";available++;update()};img.onerror=()=>{card.dataset.loaded="0";update()};
