@@ -1,9 +1,8 @@
-name: Import AKSA Workshop Photos & Videos
+name: Import AKSA Replacement Media
 on:
   push:
     paths:
-      - 'incoming/*.zip'
-      - 'incoming/*.7z'
+      - 'incoming/AKSA_NEW_8_PHOTOS_2_VIDEOS.zip'
   workflow_dispatch:
 
 permissions:
@@ -14,58 +13,63 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  import-media:
+  replace-media:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Check out website
         uses: actions/checkout@v4
-        with:
-          persist-credentials: true
-      - name: Install media tools
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y p7zip-full
-          python -m pip install --quiet Pillow
-      - name: Extract media safely
+      - name: Inspect media package
+        id: archive
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p .photo-import
-          for archive in incoming/*.zip incoming/*.7z; do
-            if [ -f "$archive" ]; then
-              echo "Extracting $archive"
-              7z x -y -o.photo-import "$archive"
-            fi
-          done
-      - name: Import optimized photos and videos
+          file='incoming/AKSA_NEW_8_PHOTOS_2_VIDEOS.zip'
+          if [ ! -f "$file" ]; then
+            echo "No replacement archive uploaded. Skipping safely."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+          python - <<'PY'
+          from pathlib import Path
+          import zipfile
+          f=Path("incoming/AKSA_NEW_8_PHOTOS_2_VIDEOS.zip")
+          with zipfile.ZipFile(f) as z:
+              names=z.namelist()
+              if any(name.startswith("/") or ".." in Path(name).parts for name in names):
+                  raise SystemExit("Unsafe archive path")
+              required=[f"assets/aksa-photos/100029{i}.webp" for i in (4386,4387,4388,4390,4391,4392,4393,4394)]
+              required += [f"assets/aksa-videos/100029{i}.mp4" for i in (4385,4389)]
+              if not all(name in names for name in required):
+                  raise SystemExit("Replacement ZIP is missing expected photo or video files")
+              if len(names)>40 or sum(info.file_size for info in z.infolist())>30_000_000:
+                  raise SystemExit("Media archive exceeds expected limits")
+          print("Validated 8 replacement photos and 2 videos")
+          PY
+      - name: Replace previous gallery media
+        if: steps.archive.outputs.ready == 'true'
         shell: bash
         run: |
           set -euo pipefail
-          if [ -d .photo-import/assets/aksa-photos ]; then
-            mkdir -p assets/aksa-photos
-            cp -a .photo-import/assets/aksa-photos/. assets/aksa-photos/
-          fi
-          if [ -d .photo-import/assets/aksa-videos ]; then
-            mkdir -p assets/aksa-videos
-            cp -a .photo-import/assets/aksa-videos/. assets/aksa-videos/
-          fi
-          # For original-image archives (without preoptimized assets), convert the JPG files.
-          if [ ! -d .photo-import/assets/aksa-photos ]; then
-            python scripts/import-gallery.py .photo-import
-          fi
-          echo "Photos: $(find assets/aksa-photos -maxdepth 1 -type f -name '*.webp' | wc -l)"
-          echo "Videos: $(find assets/aksa-videos -maxdepth 1 -type f -name '*.mp4' 2>/dev/null | wc -l)"
-      - name: Commit website media
+          python - <<'PY'
+          import shutil, zipfile
+          from pathlib import Path
+          for folder in ("assets/aksa-photos", "assets/aksa-videos"):
+              path=Path(folder)
+              if path.exists(): shutil.rmtree(path)
+          with zipfile.ZipFile("incoming/AKSA_NEW_8_PHOTOS_2_VIDEOS.zip") as archive:
+              archive.extractall(".")
+          PY
+      - name: Commit only the replacement gallery files
+        if: steps.archive.outputs.ready == 'true'
         shell: bash
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add assets/aksa-photos assets/aksa-videos index.html 2>/dev/null || true
-          git rm -f --ignore-unmatch incoming/*.zip incoming/*.7z || true
-          if git diff --cached --quiet; then
-            echo 'Nothing to commit.'
-          else
-            git commit -m 'Publish real AKSA workshop photos and videos'
+          git add -A assets/aksa-photos assets/aksa-videos incoming
+          git rm -f --ignore-unmatch incoming/AKSA_NEW_8_PHOTOS_2_VIDEOS.zip || true
+          if ! git diff --cached --quiet; then
+            git commit -m 'Replace old media with 8 real photos and 2 videos'
             git push
           fi
