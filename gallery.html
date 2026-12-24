@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="AKSA Technology: real CNC machining and workshop gallery with 84 photos and 10 videos."><title>Real Workshop Gallery | AKSA Technology</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="AKSA Technology: real CNC machining and workshop gallery with 8 photos and 2 videos."><title>Real Workshop Gallery | AKSA Technology</title>
 <style>
 :root{--bg:#07131f;--card:#102538;--line:#294257;--fg:#f1f7fb;--muted:#a9bdcc;--accent:#ff9c4f;--cyan:#70d6e9}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 system-ui,Arial,sans-serif}a{text-decoration:none;color:inherit}
 nav{display:flex;justify-content:space-between;align-items:center;gap:16px;position:sticky;top:0;z-index:4;background:#091624ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:17px max(4%,calc((100% - 1250px)/2))}nav b{font-size:19px;letter-spacing:.02em}nav b span{color:var(--accent)}nav a:last-child{background:var(--accent);color:#07131f;padding:10px 15px;font-weight:800;border-radius:9px;font-size:13px}
@@ -11,53 +11,66 @@ main{max-width:1340px;margin:auto;padding:40px 4% 110px}h2{font-size:clamp(28px,
 </style></head><body>
 <nav><a href="index.html"><b>AKSA<span>.</span> TECHNOLOGY</b></a><a href="index.html#contact">Send Part &amp; Drawing ↗</a></nav>
 <header><div class="eyebrow">Our Manufacturing / Real Workshop Media</div><h1>Real Machines.<br><em>Real Work.</em></h1><p>A closer look at CNC machining, industrial machine setups, metal components and inspection—using our workshop images and videos.</p>
-<div class="metrics"><span><b>84</b> Photos</span><span><b>10</b> Machining videos</span><span><b>6m</b> Component length capability*</span><span><b>10t</b> Load handling*</span><span><b>24</b> ATC tools on 3 machines</span></div></header>
+<div class="metrics"><span><b>8</b> Photos</span><span><b>2</b> Machining videos</span><span><b>6m</b> Component length capability*</span><span><b>10t</b> Load handling*</span><span><b>24</b> ATC tools on 3 machines</span></div></header>
 <main><div class="eyebrow">AKSA / Photo &amp; Video Gallery</div><h2>Explore Our Workshop</h2><p>Filter by category. Click a photo to view it full size, or play a machine video directly.</p>
-<div class="filters" role="group" aria-label="Filter gallery"><button class="on" data-filter="all" aria-pressed="true">All 94</button><button data-filter="workshop" aria-pressed="false">Machine &amp; Setup</button><button data-filter="machining" aria-pressed="false">Machining</button><button data-filter="components" aria-pressed="false">Components</button><button data-filter="inspection" aria-pressed="false">Inspection</button><button data-filter="video" aria-pressed="false">Videos</button></div>
-<p id="uploadNotice" class="notice" role="status">Media files are not published yet. Once AKSA_MEDIA_UPLOAD.zip is uploaded to the GitHub incoming folder and processed, all 94 files will appear here automatically.</p>
+<div class="filters" role="group" aria-label="Filter gallery"><button class="on" data-filter="all" aria-pressed="true">All 10</button><button data-filter="workshop" aria-pressed="false">Machine &amp; Setup</button><button data-filter="machining" aria-pressed="false">Machining</button><button data-filter="components" aria-pressed="false">Components</button><button data-filter="inspection" aria-pressed="false">Inspection</button><button data-filter="video" aria-pressed="false">Videos</button></div>
+<p id="uploadNotice" class="notice" role="status">The new 8 photos and 2 videos are being published. They will appear here when uploaded to GitHub.</p>
 <div id="gallery" class="media-grid"></div>
-<p class="fine">All media supplied by AKSA. Labels indicate visually apparent subjects, not confirmed machine brands, models or specifications. Individual job feasibility, load handling and part lengths need engineering review. Videos use optimized web versions.</p></main><footer>© AKSA Technology · <a href="index.html">Back to main website</a></footer>
+<p class="fine">Photos and videos supplied by AKSA. Descriptions identify visible features only. Individual brands, measurements and specifications are not inferred from photos.</p></main><footer>© AKSA Technology · <a href="index.html">Back to main website</a></footer>
 <script src="site-config.js"></script>
 <script>
 (function(){
-const edit = window.AKSA_SITE || {};
-const gallerySettings = edit.gallery || {};
-const minPhoto = Number(gallerySettings.photoStartId) || 3297;
-const maxPhoto = Number(gallerySettings.photoEndId) || 3380;
-const minVideo = Number(gallerySettings.videoStartId) || 5015;
-const maxVideo = Number(gallerySettings.videoEndId) || 5024;
-
-const componentIds=new Set([3297,3298,3299,3301,3319,3320,3321,3322,3323,3324,3330,3331,3332,3333,3334,3342,3343,3344,3345,3346,3347,3348,3349,3350,3351,3352,3353,3363,3370,3372,3373,3374,3376,3377,3378,3379,3380]);
-const inspectionIds=new Set([3354,3362]);
-const workshopIds=new Set([3304,3305,3306,3307,3308,3310,3312,3313,3314,3315,3316,3340,3355,3356,3357,3364,3365]);
-const labels={components:"Machined component",inspection:"Inspection & measurement",workshop:"Machine & workshop",machining:"Machining operation",video:"Machining video"};
-const gallery=document.getElementById("gallery");const notice=document.getElementById("uploadNotice");
-const countPhotos=Math.max(0,maxPhoto-minPhoto+1),countVideos=Math.max(0,maxVideo-minVideo+1);
-const metrics=document.querySelectorAll(".metrics b");if(metrics[0])metrics[0].textContent=countPhotos;if(metrics[1])metrics[1].textContent=countVideos;
-if(metrics[2]&&edit.maxComponentLengthMetres)metrics[2].textContent=edit.maxComponentLengthMetres+"m";
-if(metrics[3]&&edit.loadHandlingTonnes)metrics[3].textContent=edit.loadHandlingTonnes+"t";
-if(metrics[4]&&edit.atc)metrics[4].textContent=edit.atc.toolsPerMachine;
-const firstFilter=document.querySelector('[data-filter="all"]');if(firstFilter)firstFilter.textContent="All "+(countPhotos+countVideos);
-let available=0;
-for(let n=minPhoto;n<=maxPhoto;n++){
-const category=inspectionIds.has(n)?"inspection":componentIds.has(n)?"components":workshopIds.has(n)?"workshop":"machining";
-const name="499900681388576"+n,src="assets/aksa-photos/"+name+".webp",thumb="assets/aksa-photos/thumbs/"+name+".webp";
-const card=document.createElement("article");card.className="media-card";card.dataset.category=category;card.hidden=true;
-const a=document.createElement("a");a.href=src;a.target="_blank";a.rel="noopener noreferrer";a.title="Open full-sized workshop photo";
-const img=document.createElement("img");img.loading="eager";img.decoding="async";img.width=480;img.height=340;img.alt=labels[category]+" — AKSA workshop photo";img.src=thumb;
-a.appendChild(img);
-const cap=document.createElement("div");cap.className="caption";const b=document.createElement("b");b.textContent=labels[category];const small=document.createElement("small");small.textContent="AKSA / "+String(n);cap.append(b,small);card.append(a,cap);gallery.append(card);
-img.onload=()=>{card.dataset.loaded="1";available++;update()};img.onerror=()=>{card.dataset.loaded="0";update()};
+"use strict";
+const items=[
+{id:"1000294386",type:"components",title:"Machined Sheet Components",kind:"photo"},
+{id:"1000294387",type:"components",title:"Circular Precision Component",kind:"photo"},
+{id:"1000294388",type:"machining",title:"CNC Milling With Coolant",kind:"photo"},
+{id:"1000294390",type:"machining",title:"Machining a Metal Plate",kind:"photo"},
+{id:"1000294391",type:"components",title:"Precision-Milled Aluminium Component",kind:"photo"},
+{id:"1000294392",type:"machining",title:"Active Milling Operation",kind:"photo"},
+{id:"1000294393",type:"components",title:"Machined Surface Detail",kind:"photo"},
+{id:"1000294394",type:"inspection",title:"Component Inspection Setup",kind:"photo"},
+{id:"1000294385",type:"video",title:"CNC Machining Video 01",kind:"video"},
+{id:"1000294389",type:"video",title:"CNC Machining Video 02",kind:"video"}
+];
+const gallery=document.getElementById("gallery"),notice=document.getElementById("uploadNotice");
+let active="all",available=0;
+const cards=[];
+function refresh(){
+ cards.forEach(card=>card.element.hidden=!card.loaded||(active!=="all"&&card.type!==active));
+ notice.classList.toggle("success",available===items.length);
+ if(available>0 && available<items.length){
+  notice.textContent=available+" of "+items.length+" files loaded. Remaining photos or videos will appear after they are published.";
+ }else if(available===items.length)notice.textContent="All media loaded.";
 }
-for(let n=minVideo;n<=maxVideo;n++){
-const name="video499900681342576"+n;
-const card=document.createElement("article");card.className="media-card video";card.dataset.category="video";card.hidden=true;
-const video=document.createElement("video");video.controls=true;video.preload="none";video.playsInline=true;video.poster="assets/aksa-videos/posters/"+name+".webp";video.setAttribute("aria-label","AKSA machining video "+n);
-const source=document.createElement("source");source.src="assets/aksa-videos/"+name+".mp4";source.type="video/mp4";video.append(source);
-const cap=document.createElement("div");cap.className="caption";const b=document.createElement("b");b.textContent="CNC Machining / Video";const small=document.createElement("small");small.textContent="AKSA / "+n;cap.append(b,small);card.append(video,cap);gallery.append(card);
-const test=new Image();test.onload=()=>{card.dataset.loaded="1";available++;update()};test.onerror=()=>{card.dataset.loaded="0";update()};test.src=video.poster;
+for(const item of items){
+ const card=document.createElement("article");card.className="media-card"+(item.kind==="video"?" video":"");
+ card.hidden=true;
+ let content;
+ if(item.kind==="photo"){
+   const image=document.createElement("img");image.src="assets/aksa-photos/thumbs/"+item.id+".webp";
+   image.alt=item.title+" — AKSA Technology";image.loading="eager";image.decoding="async";
+   const link=document.createElement("a");link.href="assets/aksa-photos/"+item.id+".webp";link.target="_blank";link.rel="noopener noreferrer";
+   link.append(image);content=link;
+   image.addEventListener("load",()=>{cards.find(c=>c.element===card).loaded=true;available++;refresh()},{once:true});
+ }else{
+   const video=document.createElement("video");video.controls=true;video.preload="metadata";video.playsInline=true;
+   video.poster="assets/aksa-videos/posters/"+item.id+".webp";
+   const source=document.createElement("source");source.src="assets/aksa-videos/"+item.id+".mp4";source.type="video/mp4";video.append(source);
+   video.setAttribute("aria-label",item.title);content=video;
+   const poster=new Image();poster.onload=()=>{cards.find(c=>c.element===card).loaded=true;available++;refresh()};poster.src=video.poster;
+ }
+ const caption=document.createElement("div");caption.className="caption";
+ const title=document.createElement("b");title.textContent=item.title;
+ const identifier=document.createElement("small");identifier.textContent="AKSA / "+item.id;
+ caption.append(title,identifier);card.append(content,caption);gallery.append(card);
+ cards.push({element:card,type:item.type,loaded:false});
 }
-let active="all";function update(){gallery.querySelectorAll(".media-card").forEach(c=>{c.hidden=c.dataset.loaded!=="1"||(active!=="all"&&c.dataset.category!==active)});notice.classList.toggle("success",available>0)}
-document.querySelectorAll("[data-filter]").forEach(button=>button.addEventListener("click",()=>{active=button.dataset.filter;document.querySelectorAll("[data-filter]").forEach(x=>{let on=x===button;x.classList.toggle("on",on);x.setAttribute("aria-pressed",String(on))});update()}));
+document.querySelectorAll("[data-filter]").forEach(button=>button.addEventListener("click",()=>{
+ active=button.dataset.filter;
+ document.querySelectorAll("[data-filter]").forEach(x=>{const isActive=x===button;x.classList.toggle("on",isActive);x.setAttribute("aria-pressed",String(isActive))});
+ refresh();
+}));
+refresh();
 })();
 </script></body></html>
