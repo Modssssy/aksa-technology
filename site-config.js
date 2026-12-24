@@ -40,14 +40,10 @@ window.AKSA_SITE = {
   atc: { toolsPerMachine: 24, equippedMachines: 3 },
 
   gallery: {
-    expectedPhotoCount: 84,
-    expectedVideoCount: 10,
-    // Images and videos are published from the GitHub incoming/ upload workflow.
-    // Do not edit the media URL pattern unless changing the uploader too.
-    photoStartId: 3297,
-    photoEndId: 3380,
-    videoStartId: 5015,
-    videoEndId: 5024
+    expectedPhotoCount: 8,
+    expectedVideoCount: 2,
+    photos: ["1000294386", "1000294387", "1000294388", "1000294390", "1000294391", "1000294392", "1000294393", "1000294394"],
+    videos: ["1000294385", "1000294389"]
   },
 
   appearance: {
