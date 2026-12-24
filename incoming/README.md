@@ -1,27 +1,18 @@
-# Add all AKSA photos and videos to the website
+# AKSA — REPLACE THE OLD PHOTO AND VIDEO GALLERY
 
-The user uploaded **Downloads.zip** to ChatGPT containing **84 JPG photos and 10 MP4 videos** (94 files).
+The website is configured to show **only the newest eight photos and two videos** from the latest ChatGPT upload.
 
-A new **AKSA_94_MEDIA_UPLOAD.zip** has been prepared, optimized for the website and sized around **11 MB**, well under GitHub's typical browser file size limit.
-
-## One-step publication
-
-1. Download **AKSA_94_MEDIA_UPLOAD.zip** from the ChatGPT conversation.
-2. On GitHub, open this `incoming` directory on branch `main`.
-3. Select **Add file → Upload files**.
-4. Upload **AKSA_94_MEDIA_UPLOAD.zip** (the optimized version, not the 105 MB original).
-5. Click **Commit changes**.
-6. Open **Actions → Import AKSA Workshop Photos & Videos** to verify the import succeeds.
+The GitHub code has already been updated. To transfer the binary media, upload the prepared file `AKSA_NEW_8_PHOTOS_2_VIDEOS.zip` to THIS `incoming/` folder (GitHub → Add file → Upload files → Commit changes).
 
 The GitHub Actions workflow `.github/workflows/import-customer-gallery.yml` will:
-- Unpack the archive into `assets/aksa-photos/` and `assets/aksa-videos/`
-- Commit 84 WebP photos, 84 image thumbnails, 10 MP4 videos and 10 video poster images
-- Remove the uploaded ZIP from `incoming/`
 
-The existing `gallery.html` uses the optimized media paths and automatically displays the real photos and videos when the files have been imported.
+1. Verify that the archive contains the expected eight photos and two videos.
+2. Delete old gallery files inside `assets/aksa-photos` and `assets/aksa-videos`.
+3. Extract the new optimized images, thumbnails, video posters and MP4s.
+4. Commit and deploy the new files through GitHub → Vercel.
 
-## Notes
-- GitHub's browser uploader cannot accept the 105 MB original archive as one file. Use the optimized 11 MB archive provided in ChatGPT.
-- Machine brands and exact machine travel sizes have not been mapped to individual photos; avoid asserting those from imagery.
-- The customer enquiry email is separate from the gallery and still requires Vercel email configuration.
-- ChatGPT's GitHub connector cannot send local binary files directly. This one GitHub upload is required.
+**Important:** Do not upload the previous 94-media archive. Only upload `AKSA_NEW_8_PHOTOS_2_VIDEOS.zip`.
+
+The old 84-photo, 10-video gallery is no longer referenced in `index.html` or `gallery.html`. The rest of the AKSA website, CNC machining specifications, ATC and enquiry form remain intact.
+
+Do not add login credentials, private email passwords or API secrets to GitHub.
