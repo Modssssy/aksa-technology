@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="AKSA Technology: real CNC machining and workshop gallery with 8 photos and 2 videos."><title>Real Workshop Gallery | AKSA Technology</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="AKSA Technology: real CNC machining and workshop gallery with 8 photos and 5 videos."><title>Real Workshop Gallery | AKSA Technology</title>
 <style>
 :root{--bg:#07131f;--card:#102538;--line:#294257;--fg:#f1f7fb;--muted:#a9bdcc;--accent:#ff9c4f;--cyan:#70d6e9}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 system-ui,Arial,sans-serif}a{text-decoration:none;color:inherit}
 nav{display:flex;justify-content:space-between;align-items:center;gap:16px;position:sticky;top:0;z-index:4;background:#091624ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:17px max(4%,calc((100% - 1250px)/2))}nav b{font-size:19px;letter-spacing:.02em}nav b span{color:var(--accent)}nav a:last-child{background:var(--accent);color:#07131f;padding:10px 15px;font-weight:800;border-radius:9px;font-size:13px}
@@ -11,9 +11,9 @@ main{max-width:1340px;margin:auto;padding:40px 4% 110px}h2{font-size:clamp(28px,
 </style></head><body>
 <nav><a href="index.html"><b>AKSA<span>.</span> TECHNOLOGY</b></a><a href="index.html#contact">Send Part &amp; Drawing ↗</a></nav>
 <header><div class="eyebrow">Our Manufacturing / Real Workshop Media</div><h1>Real Machines.<br><em>Real Work.</em></h1><p>A closer look at CNC machining, industrial machine setups, metal components and inspection—using our workshop images and videos.</p>
-<div class="metrics"><span><b>8</b> Photos</span><span><b>2</b> Machining videos</span><span><b>6m</b> Component length capability*</span><span><b>10t</b> Load handling*</span><span><b>24</b> ATC tools on 3 machines</span></div></header>
+<div class="metrics"><span><b>8</b> Photos</span><span><b>5</b> Machining videos</span><span><b>6m</b> Component length capability*</span><span><b>10t</b> Load handling*</span><span><b>24</b> ATC tools on 3 machines</span></div></header>
 <main><div class="eyebrow">AKSA / Photo &amp; Video Gallery</div><h2>Explore Our Workshop</h2><p>Filter by category. Click a photo to view it full size, or play a machine video directly.</p>
-<div class="filters" role="group" aria-label="Filter gallery"><button class="on" data-filter="all" aria-pressed="true">All 10</button><button data-filter="photo" aria-pressed="false">Photos (8)</button><button data-filter="machining" aria-pressed="false">Machining</button><button data-filter="components" aria-pressed="false">Components</button><button data-filter="inspection" aria-pressed="false">Inspection</button><button data-filter="video" aria-pressed="false">Videos (2)</button></div>
+<div class="filters" role="group" aria-label="Filter gallery"><button class="on" data-filter="all" aria-pressed="true">All 13</button><button data-filter="photo" aria-pressed="false">Photos (8)</button><button data-filter="machining" aria-pressed="false">Machining</button><button data-filter="components" aria-pressed="false">Components</button><button data-filter="inspection" aria-pressed="false">Inspection</button><button data-filter="video" aria-pressed="false">Videos (5)</button></div>
 <p id="uploadNotice" class="notice" role="status">Loading photos and videos…</p>
 <div id="gallery" class="media-grid"></div>
 <p class="fine">Photos and videos supplied by AKSA. Descriptions identify visible features only. Individual brands, measurements and specifications are not inferred from photos.</p></main><footer>© AKSA Technology · <a href="index.html">Back to main website</a></footer>
@@ -31,7 +31,10 @@ const items=[
 {id:"1000294393",type:"components",title:"Machined Surface Detail",kind:"photo"},
 {id:"1000294394",type:"inspection",title:"Component Inspection Setup",kind:"photo"},
 {id:"1000294385",type:"video",title:"CNC Machining Video 01",kind:"video"},
-{id:"1000294389",type:"video",title:"CNC Machining Video 02",kind:"video"}
+{id:"1000294389",type:"video",title:"CNC Machining Video 02",kind:"video"},
+{id:"1000294428",type:"video",title:"Machining Circular Openings",kind:"video"},
+{id:"1000294430",type:"video",title:"Coolant Flow Across the Workpiece",kind:"video"},
+{id:"1000294435",type:"video",title:"CNC Milling With Coolant Jets",kind:"video"}
 ];
 const gallery=document.getElementById("gallery"),notice=document.getElementById("uploadNotice");
 let active="all",available=0;

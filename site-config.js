@@ -41,9 +41,9 @@ window.AKSA_SITE = {
 
   gallery: {
     expectedPhotoCount: 8,
-    expectedVideoCount: 2,
+    expectedVideoCount: 5,
     photos: ["1000294386", "1000294387", "1000294388", "1000294390", "1000294391", "1000294392", "1000294393", "1000294394"],
-    videos: ["1000294385", "1000294389"]
+    videos: ["1000294385", "1000294389", "1000294428", "1000294430", "1000294435"]
   },
 
   appearance: {
