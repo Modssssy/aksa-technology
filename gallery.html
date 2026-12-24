@@ -13,8 +13,8 @@ main{max-width:1340px;margin:auto;padding:40px 4% 110px}h2{font-size:clamp(28px,
 <header><div class="eyebrow">Our Manufacturing / Real Workshop Media</div><h1>Real Machines.<br><em>Real Work.</em></h1><p>A closer look at CNC machining, industrial machine setups, metal components and inspection—using our workshop images and videos.</p>
 <div class="metrics"><span><b>8</b> Photos</span><span><b>2</b> Machining videos</span><span><b>6m</b> Component length capability*</span><span><b>10t</b> Load handling*</span><span><b>24</b> ATC tools on 3 machines</span></div></header>
 <main><div class="eyebrow">AKSA / Photo &amp; Video Gallery</div><h2>Explore Our Workshop</h2><p>Filter by category. Click a photo to view it full size, or play a machine video directly.</p>
-<div class="filters" role="group" aria-label="Filter gallery"><button class="on" data-filter="all" aria-pressed="true">All 10</button><button data-filter="workshop" aria-pressed="false">Machine &amp; Setup</button><button data-filter="machining" aria-pressed="false">Machining</button><button data-filter="components" aria-pressed="false">Components</button><button data-filter="inspection" aria-pressed="false">Inspection</button><button data-filter="video" aria-pressed="false">Videos</button></div>
-<p id="uploadNotice" class="notice" role="status">The new 8 photos and 2 videos are being published. They will appear here when uploaded to GitHub.</p>
+<div class="filters" role="group" aria-label="Filter gallery"><button class="on" data-filter="all" aria-pressed="true">All 10</button><button data-filter="photo" aria-pressed="false">Photos (8)</button><button data-filter="machining" aria-pressed="false">Machining</button><button data-filter="components" aria-pressed="false">Components</button><button data-filter="inspection" aria-pressed="false">Inspection</button><button data-filter="video" aria-pressed="false">Videos (2)</button></div>
+<p id="uploadNotice" class="notice" role="status">Loading photos and videos…</p>
 <div id="gallery" class="media-grid"></div>
 <p class="fine">Photos and videos supplied by AKSA. Descriptions identify visible features only. Individual brands, measurements and specifications are not inferred from photos.</p></main><footer>© AKSA Technology · <a href="index.html">Back to main website</a></footer>
 <script src="site-config.js"></script>
@@ -37,10 +37,10 @@ const gallery=document.getElementById("gallery"),notice=document.getElementById(
 let active="all",available=0;
 const cards=[];
 function refresh(){
- cards.forEach(card=>card.element.hidden=!card.loaded||(active!=="all"&&card.type!==active));
+ cards.forEach(card=>card.element.hidden=!card.loaded||(active!=="all"&&card.type!==active&&card.kind!==active));
  notice.classList.toggle("success",available===items.length);
  if(available>0 && available<items.length){
-  notice.textContent=available+" of "+items.length+" files loaded. Remaining photos or videos will appear after they are published.";
+  notice.textContent=available+" of "+items.length+" files loaded.";
  }else if(available===items.length)notice.textContent="All media loaded.";
 }
 for(const item of items){
@@ -64,7 +64,7 @@ for(const item of items){
  const title=document.createElement("b");title.textContent=item.title;
  const identifier=document.createElement("small");identifier.textContent="AKSA / "+item.id;
  caption.append(title,identifier);card.append(content,caption);gallery.append(card);
- cards.push({element:card,type:item.type,loaded:false});
+ cards.push({element:card,type:item.type,kind:item.kind,loaded:false});
 }
 document.querySelectorAll("[data-filter]").forEach(button=>button.addEventListener("click",()=>{
  active=button.dataset.filter;
